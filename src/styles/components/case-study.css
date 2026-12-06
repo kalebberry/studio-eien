@@ -71,7 +71,7 @@
 	.cs-hero__tagline {
 		font-family: var(--ff-pt-serif, serif);
 		font-size: clamp(1.2rem, 2.2vw, var(--fs-step-3));
-		font-style: italic;
+		font-style: normal;
 		line-height: 1.45;
 		color: var(--text);
 		margin: 0;
@@ -254,7 +254,7 @@
 	.cs-section__callout {
 		font-family: var(--ff-pt-serif, serif);
 		font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.5rem);
-		font-style: italic;
+		font-style: normal;
 		line-height: 1.65;
 		color: var(--text);
 		border-left: 2px solid var(--text);
@@ -355,7 +355,7 @@
 	}
 
 	.cs-visual__desc {
-		font-style: italic;
+		font-style: normal;
 	}
 
 	/* ==========================================================================
@@ -384,22 +384,8 @@
 	}
 
 	.cs-gallery__grid {
-		--kos-grid-cols: repeat(12, minmax(0, 1fr));
-		grid-template-columns: var(--kos-grid-cols);
-		align-items: start;
-		gap: clamp(1.75rem, 3.5vw, 3rem);
-		min-width: 0;
+		--kos-gutter: clamp(1.75rem, 3.5vw, 3rem);
 		max-width: 100%;
-
-		@media (max-width: 768px) {
-			display: flex;
-			flex-direction: column;
-			gap: clamp(2rem, 5vw, 3rem);
-
-			[kos-col-span] {
-				width: 100%;
-			}
-		}
 	}
 
 	.cs-gallery__item {
@@ -637,7 +623,7 @@
 	.cs-reflection__quote {
 		font-family: var(--ff-pt-serif, serif);
 		font-size: clamp(1.35rem, 2.6vw, var(--fs-step-3));
-		font-style: italic;
+		font-style: normal;
 		line-height: 1.55;
 		border-left: 2px solid var(--text);
 		padding-left: clamp(1.5rem, 3.5vw, 2.5rem);
@@ -775,7 +761,7 @@
 
 	.cs-next__tagline {
 		font-family: var(--ff-pt-serif, serif);
-		font-style: italic;
+		font-style: normal;
 		font-size: var(--fs-step-1);
 		color: var(--muted, #6f6f6f);
 		margin: 0;

@@ -83,13 +83,14 @@ import ProjectReflection from '../../components/astro/work/ProjectReflection.ast
 	<ul>
 		<li>
 			<strong>Two-Dimensional CSS Grid (<code>.kos-grid</code>):</strong> Governs macro-composition,
-			explicit column allocations (1 to 12), subgrid row alignments, and dense layout flows.
+			explicit column allocations (1 to 12, 16, or arbitrary <code>custom</code> tracks), CSS Subgrid
+			track inheritance (<code>kos-subgrid</code>), and collision-free offset/span placement.
 		</li>
 		<li>
-			<strong>Boundary-Free Flexbox (<code>.kos-flex-grid</code>):</strong> Replicates fluid editorial
-			broadsheets. Elements claim proportional &ldquo;shares&rdquo; of horizontal space via
-			mathematical <code>flex-basis</code> calculations, adapting seamlessly as screen widths shift
-			without requiring a fixed column scaffold.
+			<strong>Proportional Flexbox (<code>.kos-flex-grid</code>):</strong> Replicates fluid editorial
+			broadsheets. Elements claim gutter-compensated 12-track <code>flex-basis</code> widths that
+			preserve deliberate negative space (<em>Yohaku</em>) by default, with opt-in
+			<code>kos-grow</code> expansion.
 		</li>
 	</ul>
 	<p>
@@ -146,15 +147,15 @@ import ProjectReflection from '../../components/astro/work/ProjectReflection.ast
 			title: 'Container Query Contexts',
 			subtitle: 'Autonomous Component Reflow',
 			description:
-				'Every layout container establishes an inline container-type. Columns auto-collapse based on local width thresholds (@container kos-cq), eliminating brittle viewport-level breakpoint overrides.',
+				'Every .kos-composition wrapper establishes an inline-size container query context. Grids auto-collapse at tiered local width thresholds (32rem, 48rem, 64rem), eliminating brittle viewport-level breakpoint overrides.',
 			tags: ['Container Queries', 'CSS Grid', 'Zero-JS'],
 		},
 		{
 			number: '02',
-			title: 'Boundary-Free Proportional Flex',
-			subtitle: 'Adaptive Row Shares',
+			title: 'Proportional Flex & Yohaku',
+			subtitle: 'Gutter-Compensated Basis',
 			description:
-				'Custom [kos-col-span="N"] attributes translate directly into proportional flex-grow and gutter-compensated basis calculations, granting items exact visual weight without arbitrary wrappers.',
+				'Custom [kos-col-span="N"] attributes compute exact gutter-deducted flex-basis widths and default to flex-grow: 0 to preserve intentional negative space, with opt-in kos-grow="1..3" modifiers.',
 			tags: ['Flexbox', 'Math Calcs', 'CSS Custom Props'],
 		},
 		{
@@ -162,7 +163,7 @@ import ProjectReflection from '../../components/astro/work/ProjectReflection.ast
 			title: 'Cascade Layer Isolation',
 			subtitle: 'Predictable Specificity Hierarchy',
 			description:
-				'Layout rules reside strictly within @layer compositions. This guarantees zero specificity wars when individual case study components or utility overrides are introduced.',
+				'Kōshi Core resides strictly within @layer kos-grid (nested under @layer compositions). This guarantees zero specificity wars when individual case study components or utility overrides are introduced.',
 			tags: ['@layer', 'CSS Architecture'],
 		},
 		{
