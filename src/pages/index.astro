@@ -45,67 +45,60 @@ import ExpandingCard from '../components/astro/expandingCard.astro';
 		</section>
 
 		<section class='process'>
-			<div class='container'>
-				<header>
-					<div class='process__title'>
-						<span class='text-accent'>プロセス</span>
-						<h2>PROCESS</h2>
+			<div class='kos-container'>
+				<div class='kos-composition'>
+					<header>
+						<div class='process__title'>
+							<span class='text-accent'>プロセス</span>
+							<h2>PROCESS</h2>
+						</div>
+						<p>
+							Every meaningful experience begins with Understanding. Our process brings your ideas
+							to life through thoughtful collaboration, purposeful design and careful attention to
+							detail.
+						</p>
+					</header>
+
+					<div class='process__content'>
+						<article class='process__content__card'>
+							<div>
+								<h3>I. Discovery</h3>
+								<p>Understanding your vision</p>
+								<p>
+									We begin by learning about your business, goals, and audience. Together, we
+									establish a clear direction for your project.
+								</p>
+							</div>
+
+							<div>
+								<h3>II. Design & Dev</h3>
+								<p>Bringing ideas to life</p>
+								<p>
+									We transform your vision into a thoughtful digital experience, combining
+									intentional design with clean, modern development.
+								</p>
+							</div>
+						</article>
+
+						<article class='process__content__card'>
+							<div>
+								<h3>III. Revision & Refine</h3>
+								<p>Perfecting the details</p>
+								<p>
+									We refine the design, interactions, and functionality to ensure everything feels
+									cohesive and works as intended.
+								</p>
+							</div>
+							<div>
+								<h3>IV. Launch</h3>
+								<p>Ready for the world.</p>
+								<p>
+									Once everything is reviewed and tested, we bring your website online ensuring it's
+									ready to welcome your audience.
+								</p>
+							</div>
+						</article>
 					</div>
-					<p>
-						Every meaningful experience begins with Understanding. Our process brings your ideas to
-						life through thoughtful collaboration, purposeful design and careful attention to
-						detail.
-					</p>
-				</header>
-
-				<div class='process__content'>
-					<article class='process__content__card'>
-						<!-- <div><h3 class='process__content__card__num'>01</h3></div> -->
-						<div>
-							<h3>I. Discovery</h3>
-							<p>Understanding your vision</p>
-							<p>
-								We begin by learning about your business, goals, and audience. Together, we
-								establish a clear direction for your project.
-							</p>
-						</div>
-					</article>
-
-					<article class='process__content__card'>
-						<!-- <div><h3 class='process__content__card__num'>02</h3></div> -->
-						<div>
-							<h3>II. Design & Development</h3>
-							<p>Bringing ideas to life</p>
-							<p>
-								We transform your vision into a thoughtful digital experience, combining intentional
-								design with clean, modern development.
-							</p>
-						</div>
-					</article>
-
-					<article class='process__content__card'>
-						<!-- <div><h3 class='process__content__card__num'>03</h3></div> -->
-						<div>
-							<h3>III. Revision & Refinement</h3>
-							<p>Perfecting the details</p>
-							<p>
-								Through feedback collaboration, we refine the design, interactions, and
-								functionality to ensure everything feels cohesive and works as intended.
-							</p>
-						</div>
-					</article>
-
-					<article class='process__content__card'>
-						<!-- <div><h3 class='process__content__card__num'>04</h3></div> -->
-						<div>
-							<h3>IV. Launch</h3>
-							<p>Ready for the world.</p>
-							<p>
-								Once everything is reviewed and tested, we bring your website online ensuring it's
-								ready to welcome your audience.
-							</p>
-						</div>
-					</article>
 				</div>
 			</div>
 		</section>
@@ -122,7 +115,9 @@ import ExpandingCard from '../components/astro/expandingCard.astro';
 		<section class='quote'>
 			<div class='container' data-type='full-bleed'>
 				<div class='quote__content'>
-					<h4><span class='jp-text'>永遠</span> Eternity</h4>
+					<h4>
+						<span class='jp-text'>永遠</span>Eternity
+					</h4>
 					<p>
 						(Noun) — which may take the genitive case particle no, Na-adjective (keiyōdōshi).
 						Eternity; perpetuity; permanence; immortality.
@@ -131,61 +126,70 @@ import ExpandingCard from '../components/astro/expandingCard.astro';
 			</div>
 		</section>
 
-		<section class='services'>
-			<div class='container'>
-				<header>
-					<div class='services__title'>
-						<span>サービス</span>
-						<h2>SERVICES</h2>
-					</div>
-					<p>
-						Studio Eien creates digital experiences built to last and evolve with your business.
-						Every service is approached with intention, clarity, and care.
-					</p>
-				</header>
-				<article class='services__content'>
-					<div class='services__content__card'>
-						<!-- <div>
-              <h3 class='services__content__card__num'>01</h3>
-            </div> -->
-						<div>
-							<h4>Design</h4>
-							<p>Structured interfaces built for clarity and usability.</p>
-							<!-- <img src='https://placehold.net/400x400.png' /> -->
-						</div>
-					</div>
+		<section class='services' aria-labelledby='services-title'>
+			<div class='kos-container'>
+				<!-- Introduction -->
+				<header class='services__header kos-composition'>
+					<div class='kos-grid' kos-cols='12'>
+						<div class='services__intro' kos-col-span='7'>
+							<div class='services__title'>
+								<span lang='ja'>サービス</span>
+								<h2 id='services-title'>SERVICES</h2>
+							</div>
 
-					<div class='services__content__card'>
-						<!-- <div>
-              <h3 class='services__content__card__num'>03</h3>
-            </div> -->
-						<div>
-							<h4>Frontend</h4>
-							<p>Modern frameworks engineered for scalable performance.</p>
-							<!-- <img src='https://placehold.net/400x400.png' /> -->
+							<p>
+								Studio Eien creates digital experiences built to last and evolve with your business.
+								Every service is approached with intention, clarity, and care.
+							</p>
 						</div>
+
+						<figure class='services__visual' kos-col-span='5'>
+							<img
+								src='https://ik.imagekit.io/sorudev/Studio%20Eien/Backgrounds/hiroko-nishimura-Eom7vIPqg6I-unsplash_Kg20b3IFk.jpg'
+								alt=''
+								loading='lazy'
+								decoding='async'
+							/>
+						</figure>
 					</div>
-					<div class='services__content__card'>
-						<!-- <div>
-              <h3 class='services__content__card__num'>04</h3>
-            </div> -->
-						<div>
-							<h4>Optimization</h4>
-							<p>Optimized digital experiences for seamless browsing.</p>
-							<!-- <img src='https://placehold.net/400x400.png' /> -->
-						</div>
-					</div>
-					<div class='services__content__card'>
-						<!-- <div>
-              <h3 class='services__content__card__num'>05</h3>
-            </div> -->
-						<div>
-							<h4>Integrations</h4>
-							<p>Unified systems connected through reliable APIs.</p>
-							<!-- <img src='https://placehold.net/400x400.png' /> -->
-						</div>
-					</div>
-				</article>
+				</header>
+
+				<!-- Capabilities -->
+				<div class='services__content kos-composition'>
+					<ul class='services__list kos-flow'>
+						<li class='services__item kos-grid' kos-cols='12'>
+							<span class='services__index' kos-col-span='1'>
+								01
+							</span>
+							<h3 kos-col-span='5'>Design</h3>
+							<p kos-col-span='6'>Structured interfaces built for clarity and usability.</p>
+						</li>
+
+						<li class='services__item kos-grid' kos-cols='12'>
+							<span class='services__index' kos-col-span='1'>
+								02
+							</span>
+							<h3 kos-col-span='5'>Frontend</h3>
+							<p kos-col-span='6'>Modern frameworks engineered for scalable performance.</p>
+						</li>
+
+						<li class='services__item kos-grid' kos-cols='12'>
+							<span class='services__index' kos-col-span='1'>
+								03
+							</span>
+							<h3 kos-col-span='5'>Optimization</h3>
+							<p kos-col-span='6'>Optimized digital experiences for seamless browsing.</p>
+						</li>
+
+						<li class='services__item kos-grid' kos-cols='12'>
+							<span class='services__index' kos-col-span='1'>
+								04
+							</span>
+							<h3 kos-col-span='5'>Integrations</h3>
+							<p kos-col-span='6'>Unified systems connected through reliable APIs.</p>
+						</li>
+					</ul>
+				</div>
 			</div>
 		</section>
 

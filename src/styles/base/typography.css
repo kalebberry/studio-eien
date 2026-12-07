@@ -58,6 +58,10 @@
 		font-size: var(--fs-step-3);
 	}
 
+	p {
+		max-inline-size: 45ch;
+	}
+
 	p,
 	li,
 	.btn {
@@ -67,7 +71,6 @@
 		font-style: normal;
 		font-size: var(--fs-step-2);
 		line-height: 1.5;
-		max-width: 45ch;
 		word-break: auto-phrase;
 		text-wrap: pretty;
 	}
