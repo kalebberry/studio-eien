@@ -85,6 +85,22 @@ function resolveAliases(node, rootTokens = node) {
   return resolved;
 }
 
+async function writeIfChanged(filePath, content, label) {
+  try {
+    const existing = await fs.readFile(filePath, "utf8");
+    if (existing === content) {
+      console.log(`⏭️ Unchanged ${label}: ${filePath}`);
+      return;
+    }
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  await fs.writeFile(filePath, content);
+  console.log(`✅ Generated ${label}: ${filePath}`);
+}
+
 async function generateFontTokens(tokens) {
   if (!Number.isFinite(BASE_SIZE) || BASE_SIZE <= 0) {
     throw new Error(`Invalid BASE_SIZE: ${BASE_SIZE}`);
@@ -125,9 +141,7 @@ async function generateFontTokens(tokens) {
   }
   output += `}\n`;
 
-  await fs.mkdir(path.dirname(FONT_SIZES_OUTPUT_PATH), { recursive: true });
-  await fs.writeFile(FONT_SIZES_OUTPUT_PATH, output);
-  console.log(`✅ Generated font size tokens: ${FONT_SIZES_OUTPUT_PATH}`);
+  await writeIfChanged(FONT_SIZES_OUTPUT_PATH, output, "font size tokens");
 }
 
 function formatThemeDeclarations(themeName, themeTokens) {
@@ -154,9 +168,7 @@ async function generateThemeTokens(tokens) {
   output += formatThemeDeclarations("dark", darkTheme);
   output += `}\n`;
 
-  await fs.mkdir(path.dirname(THEME_OUTPUT_PATH), { recursive: true });
-  await fs.writeFile(THEME_OUTPUT_PATH, output);
-  console.log(`✅ Generated theme tokens: ${THEME_OUTPUT_PATH}`);
+  await writeIfChanged(THEME_OUTPUT_PATH, output, "theme tokens");
 }
 
 async function main() {
