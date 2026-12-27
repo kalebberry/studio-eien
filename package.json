@@ -4,7 +4,7 @@
 	"version": "0.0.1",
 	"scripts": {
 		"dev": "npm run tokens && astro dev",
-		"build": "astro build",
+		"build": "npm run tokens && astro build",
 		"preview": "astro preview",
 		"astro": "astro",
 		"tokens": "node src/convert-tokens.js"

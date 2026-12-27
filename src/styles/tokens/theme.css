@@ -1,43 +1,22 @@
-/* This file is auto-generated. Do not edit. */
+/* Auto-generated theme tokens. Do not edit. */
 
-:root {
+:root,
+[data-theme='light'] {
   color-scheme: light;
-  --background-light: hsl(45, 29%, 97%);
-  --background-dark: #0B0B0B;
-  --background: var(--background-light);
-  --text-light: hsl(345, 6%, 13%);
-  --text-dark: #EFEFEF;
-  --text: var(--text-light);
-  --accent-light: hsl(0, 65%, 49%);
-  --accent-dark: hsl(0, 65%, 49%);
-  --accent: var(--accent-light);
-  --muted-light: #6F6F6F;
-  --muted-dark: #A0A0A0;
-  --muted: var(--muted-light);
-  --border-light: hsl(345, 6%, 13%);
-  --border-dark: #EFEFEF;
-  --border: var(--border-light);
-  --border-weak-light: #D9D9D9;
-  --border-weak-dark: #2A2A2A;
-  --border-weak: var(--border-weak-light);
+  --background: hsl(45, 29%, 97%);
+  --text: hsl(345, 6%, 13%);
+  --accent: hsl(0, 65%, 49%);
+  --muted: #6F6F6F;
+  --border: hsl(345, 6%, 13%);
+  --border-weak: #D9D9D9;
 }
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   color-scheme: dark;
-  --background: var(--background-dark);
-  --text: var(--text-dark);
-  --accent: var(--accent-dark);
-  --muted: var(--muted-dark);
-  --border: var(--border-dark);
-  --border-weak: var(--border-weak-dark);
-}
-
-[data-theme="light"] {
-  color-scheme: light;
-  --background: var(--background-light);
-  --text: var(--text-light);
-  --accent: var(--accent-light);
-  --muted: var(--muted-light);
-  --border: var(--border-light);
-  --border-weak: var(--border-weak-light);
+  --background: #0B0B0B;
+  --text: #EFEFEF;
+  --accent: hsl(0, 65%, 49%);
+  --muted: #A0A0A0;
+  --border: #EFEFEF;
+  --border-weak: #2A2A2A;
 }

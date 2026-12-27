@@ -28,7 +28,7 @@ function getSpan(index: number): number {
 ---
 
 <section class='cs-gallery' aria-label={title || 'Visual Gallery'}>
-	<div class='container kos-composition' data-type='wide'>
+	<div class='container vl-composition' data-type='wide'>
 		{(eyebrow || title || japaneseTitle) && (
 			<header class='cs-gallery__header'>
 				<div class='cs-gallery__title-wrapper'>
@@ -39,12 +39,12 @@ function getSpan(index: number): number {
 			</header>
 		)}
 
-		<div class='kos-grid cs-gallery__grid' kos-cols='12'>
+		<div class='vl-grid cs-gallery__grid' vl-cols='12'>
 			{
 				items.map((item, idx) => {
 					const span = getSpan(idx);
 					return (
-						<figure class='cs-gallery__item' kos-col-span={span.toString()}>
+						<figure class='cs-gallery__item' vl-col-span={span.toString()}>
 							<div class='cs-gallery__frame'>
 								<img src={item.image} alt={item.alt || `Specimen ${idx + 1}`} loading='lazy' />
 							</div>

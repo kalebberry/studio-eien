@@ -80,7 +80,7 @@
 	/* --- Section 2: Behind the Studio (.behind-studio) --- */
 	.behind-studio {
 		padding-block: var(--space-stack-md, 4rem);
-		--kos-gutter: clamp(2rem, 4vw, 6rem);
+		--vl-gutter: clamp(2rem, 4vw, 6rem);
 
 		.behind-studio__grid {
 			/* Mobile (<768px): single-column reading order:
@@ -110,7 +110,7 @@
 				grid-template-areas:
 					'picture header'
 					'picture bio';
-				column-gap: var(--kos-gutter, 6rem);
+				column-gap: var(--vl-gutter, 6rem);
 				row-gap: var(--spacing-24, 1.5rem);
 				align-items: start;
 			}

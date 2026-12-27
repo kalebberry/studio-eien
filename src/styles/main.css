@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 /* 1. Declare Cascade Layer Order (Lowest to Highest specificity priority) */
-@layer reset, base, compositions, components, pages, utilities;
+@layer reset, base, vl-grid, compositions, components, pages, utilities;
 
 /* 2. Global Tokens & Custom Properties (Unlayered Root Context) */
 @import "./tokens/index.css";
@@ -11,6 +11,7 @@
 @import "./base/general.css" layer(base);
 @import "./base/typography.css" layer(base);
 
+@import "./vendors/index.css";
 @import "./compositions/index.css" layer(compositions);
 @import "./components/index.css" layer(components);
 @import "./pages/index.css" layer(pages);
