@@ -190,7 +190,7 @@
 		transition: color 0.2s ease;
 
 		&:hover {
-			color: var(--color-accent, oklch(0.55 0.22 25));
+			color: var(--color-accent, var(--color-charcoal));
 		}
 	}
 
@@ -689,7 +689,7 @@
 		transition: color 0.2s ease;
 
 		&:hover {
-			color: var(--color-accent, oklch(0.55 0.22 25));
+			color: var(--color-accent, var(--color-charcoal));
 		}
 	}
 

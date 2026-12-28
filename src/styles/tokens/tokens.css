@@ -1,7 +1,7 @@
 :root {
   --color-paper: oklch(0.97 0.01 75);
   --color-charcoal: oklch(0.22 0.01 345);
-  --color-accent: oklch(0.55 0.22 25);
+  --color-accent: var(--color-charcoal);
   --font-color-default: var(--color-charcoal);
 
   --container-min-margin-inline: var(--spacing-8);

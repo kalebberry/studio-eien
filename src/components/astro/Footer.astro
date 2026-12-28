@@ -1,4 +1,9 @@
 ---
+export interface Props {
+	isContactPage?: boolean;
+}
+
+const { isContactPage = false } = Astro.props;
 const currentYear = new Date().getFullYear();
 
 const sitemap = [
@@ -23,10 +28,17 @@ const socials = [
 				<a href="/" class="brand__en header-text">STUDIO EIEN</a>
 			</div>
 			<div class="cta">
-				<p>Ready to start?</p>
-				<a href="/contact" class="cta__link header-text"
-					>Start a Project</a
-				>
+				{isContactPage ? (
+					<>
+						<p>Independent creative practice.</p>
+						<span class="cta__link header-text">Made with intention.</span>
+					</>
+				) : (
+					<>
+						<p>Ready to start?</p>
+						<a href="/contact" class="cta__link header-text">Start a Project</a>
+					</>
+				)}
 			</div>
 		</div>
 

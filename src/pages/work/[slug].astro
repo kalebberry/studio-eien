@@ -4,9 +4,12 @@ import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
 import CaseStudyHero from '../../components/astro/work/CaseStudyHero.astro';
 import CaseStudyMeta from '../../components/astro/work/CaseStudyMeta.astro';
 import NextProjectNav from '../../components/astro/work/NextProjectNav.astro';
+import EditorialCaseStudy from '../../components/astro/work/EditorialCaseStudy.astro';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('work');
+  const projects = (await getCollection('work')).filter(
+    (entry) => entry.data.published !== false
+  );
   return projects.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
@@ -15,57 +18,92 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
-const { Content } = await render(entry);
+const isEditorial = data.template === 'editorial';
+const { Content } = isEditorial ? { Content: null } : await render(entry);
 
-const projects = (await getCollection('work')).sort(
-  (a, b) => a.data.order - b.data.order
-);
-const currentIndex = projects.findIndex((project) => project.id === entry.id);
-const following = projects[(currentIndex + 1) % projects.length];
+const publishedProjects = (await getCollection('work'))
+  .filter((project) => project.data.published !== false)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const candidates = publishedProjects.filter((project) => project.id !== entry.id);
+
+// Resolve curated relatedSlugs (never recommending self, only published valid entries)
+const relatedEntries = data.relatedSlugs
+  ? data.relatedSlugs
+      .filter((slug) => slug !== entry.id)
+      .map((slug) => candidates.find((project) => project.id === slug))
+      .filter((project): project is (typeof candidates)[number] => Boolean(project))
+  : candidates.slice(0, 1);
+
+const relatedProjects = relatedEntries.map((project) => ({
+  slug: project.id,
+  title: project.data.title,
+  japaneseTitle: project.data.japaneseTitle,
+  category: project.data.category ?? project.data.subtitle,
+  subtitle: project.data.subtitle,
+  tagline: project.data.tagline,
+  heroGradient: project.data.heroGradient,
+  heroImage: project.data.heroImage,
+  heroImageAlt: project.data.heroImageAlt,
+}));
+
+const currentIndex = publishedProjects.findIndex((project) => project.id === entry.id);
+const following = publishedProjects[(currentIndex + 1) % publishedProjects.length];
 const nextProject = data.nextProject
-  ? projects.find((project) => project.id === data.nextProject?.slug) ?? following
+  ? publishedProjects.find(
+      (project) => project.id === data.nextProject?.slug && project.id !== entry.id
+    ) ?? following
   : following;
 const nextData = nextProject.data;
+
+const seoTitle = data.seo?.title ?? data.title;
+const seoDescription = data.seo?.description ?? `${data.subtitle} — ${data.tagline}`;
 ---
 
-<CaseStudyLayout title={data.title} description={`${data.subtitle} — ${data.tagline}`}>
-  <nav class='cs-breadcrumb' aria-label='Breadcrumb'>
-    <div class='container' data-type='wide'>
-      <a href='/work' class='cs-breadcrumb__link'>
-        <span aria-hidden='true'>←</span>
-        <span>Archive / Works</span>
-      </a>
-      <span class='cs-breadcrumb__current'>{data.japaneseTitle} // {data.title}</span>
-    </div>
-  </nav>
+<CaseStudyLayout title={seoTitle} description={seoDescription}>
+  {isEditorial ? (
+    <EditorialCaseStudy data={data} relatedProjects={relatedProjects} />
+  ) : (
+    <>
+      <nav class='cs-breadcrumb' aria-label='Breadcrumb'>
+        <div class='container' data-type='wide'>
+          <a href='/work' class='cs-breadcrumb__link'>
+            <span aria-hidden='true'>←</span>
+            <span>Archive / Works</span>
+          </a>
+          <span class='cs-breadcrumb__current'>{data.japaneseTitle} // {data.title}</span>
+        </div>
+      </nav>
 
-  <CaseStudyHero
-    title={data.title}
-    japaneseTitle={data.japaneseTitle}
-    subtitle={data.subtitle}
-    tagline={data.tagline}
-    heroImage={data.heroImage}
-    heroImageAlt={data.heroImageAlt}
-    signature={`SECTION: ${data.title.toUpperCase()} ⟡ OVERVIEW V.01`}
-  />
+      <CaseStudyHero
+        title={data.title}
+        japaneseTitle={data.japaneseTitle}
+        subtitle={data.subtitle}
+        tagline={data.tagline}
+        heroImage={data.heroImage}
+        heroImageAlt={data.heroImageAlt}
+        signature={`SECTION: ${data.title.toUpperCase()} ⟡ OVERVIEW V.01`}
+      />
 
-  <CaseStudyMeta
-    client={data.client}
-    year={data.year}
-    roles={data.roles}
-    deliverables={data.deliverables}
-    liveUrl={data.liveUrl}
-  />
+      <CaseStudyMeta
+        client={data.client}
+        year={data.year}
+        roles={data.roles}
+        deliverables={data.deliverables}
+        liveUrl={data.liveUrl}
+      />
 
-  <Content />
+      {Content && <Content />}
 
-  {projects.length > 1 && (
-    <NextProjectNav
-      nextSlug={nextProject.id}
-      nextTitle={nextData.title}
-      nextTagline={nextData.tagline}
-      nextThumbnail={nextData.heroImage}
-      nextJapaneseTitle={nextData.japaneseTitle}
-    />
+      {publishedProjects.length > 1 && nextProject.id !== entry.id && (
+        <NextProjectNav
+          nextSlug={nextProject.id}
+          nextTitle={nextData.title}
+          nextTagline={nextData.tagline}
+          nextThumbnail={nextData.heroImage}
+          nextJapaneseTitle={nextData.japaneseTitle}
+        />
+      )}
+    </>
   )}
 </CaseStudyLayout>

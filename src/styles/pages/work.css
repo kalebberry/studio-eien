@@ -1,97 +1,265 @@
 @layer pages {
+	.editorial-work {
+		--rule: color-mix(in srgb, var(--border) 18%, transparent);
+		--section-space: clamp(5.5rem, 10vw, 9rem);
+		--header-space: clamp(3rem, 6vw, 5rem);
+	}
+
+	.editorial-work .btn-wrapper {
+		margin-top: 0;
+	}
+
+	/* Shared title stacks & section markers (matching landing page) */
+	.editorial-work .section-marker {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		padding-block-end: 0.9rem;
+		margin-block-end: clamp(2.5rem, 5vw, 4rem);
+		border-block-end: 1px solid var(--rule);
+	}
+
+	.editorial-work .section-marker__label,
+	.editorial-work .editorial-meta,
+	.work-figure__caption {
+		font-size: var(--fs-step-000);
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		font-variant-numeric: tabular-nums;
+		color: var(--muted);
+	}
+
+	.editorial-work .title-stack {
+		max-width: max-content;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
+
+	.editorial-work .title-stack__jp {
+		display: flex;
+		justify-content: flex-end;
+		font-family: 'WDXL Lubrifont JP N', sans-serif;
+		font-size: var(--fs-step-0);
+		font-weight: 400;
+		color: var(--text);
+	}
+
+	.editorial-work .section-display {
+		margin: 0;
+		font-size: clamp(3rem, 7.2vw, 6.75rem);
+		line-height: 0.92;
+		letter-spacing: -0.035em;
+		text-transform: uppercase;
+	}
+
+	.editorial-work .section-intro {
+		margin: 0;
+		max-inline-size: 38ch;
+		font-size: var(--fs-step-1);
+		line-height: 1.62;
+		color: var(--muted);
+	}
+
+	/* Gradient placeholders */
+	.work-plate {
+		display: block;
+		width: 100%;
+		overflow: hidden;
+		border-radius: 0.75rem;
+		text-decoration: none;
+	}
+
+	.work-plate:hover {
+		filter: brightness(1.06);
+	}
+
+	.work-plate--hero {
+		background: linear-gradient(145deg, hsl(150, 8%, 72%) 0%, hsl(145, 6%, 54%) 100%);
+	}
+
+	.work-plate--kangae {
+		background: linear-gradient(135deg, hsl(145, 10%, 24%) 0%, hsl(140, 8%, 14%) 60%, hsl(45, 14%, 30%) 100%);
+	}
+
+	.work-plate--vaelis {
+		background: linear-gradient(135deg, hsl(32, 16%, 34%) 0%, hsl(24, 10%, 16%) 55%, hsl(210, 8%, 26%) 100%);
+	}
+
+	.work-figure__caption {
+		margin: 0;
+	}
+
+	.work-figure__caption--end {
+		text-align: end;
+	}
+
+	/* 00. WORK HERO */
 	.work-hero {
-		padding-block: var(--space-stack-md, 4rem);
-
-		.hero__title {
-			max-width: max-content;
-			margin-block-end: clamp(1rem, 3vw, var(--spacing-32, 2rem));
-
-			h1 {
-				/* Prominent on mobile without overflowing narrow viewports */
-				font-size: clamp(2.35rem, 8.5vw, var(--fs-step-11));
-				line-height: 1.05;
-				overflow-wrap: break-word;
-				word-break: auto-phrase;
-			}
-
-			span {
-				display: flex;
-				justify-content: flex-end;
-				font-size: var(--fs-step-2);
-				font-family: 'WDXL Lubrifont JP N', sans-serif;
-				font-weight: 400;
-				font-style: normal;
-			}
-		}
-
-		p {
-			font-size: clamp(1.05rem, 2.2vw, var(--fs-step-2));
-			line-height: 1.55;
-			max-width: 48ch;
-		}
+		padding-block: var(--section-space);
 	}
 
-	.work-statement {
-		padding-block: var(--space-stack-md, 4rem);
-
-		.work__title {
-			max-width: max-content;
-			margin-block-end: var(--spacing-32, 2rem);
-
-			span {
-				display: flex;
-				justify-content: flex-end;
-				font-size: var(--fs-step-2);
-				font-family: 'WDXL Lubrifont JP N', sans-serif;
-				font-weight: 400;
-				font-style: normal;
-			}
-		}
+	.work-hero__grid {
+		align-items: start;
+		row-gap: 2.5rem;
 	}
 
-	.work-featured {
-		padding-block: var(--space-stack-md, 4rem);
+	.work-hero__header {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: clamp(1rem, 2vw, 1.5rem);
+	}
 
-		.work-featured__title {
-			max-width: max-content;
-			margin-block-end: var(--spacing-32, 2rem);
+	.work-hero__header h1 {
+		margin: 0;
+		font-size: clamp(3.75rem, 11.5vw, 11.5rem);
+		line-height: 0.86;
+		letter-spacing: -0.045em;
+		text-transform: uppercase;
+	}
 
-			span {
-				display: flex;
-				justify-content: flex-end;
-				font-size: var(--fs-step-2);
-				font-family: 'WDXL Lubrifont JP N', sans-serif;
-				font-weight: 400;
-				font-style: normal;
-			}
+	.work-hero__meta {
+		margin: 0;
+		font-size: var(--fs-step-000);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.work-hero__subtitle {
+		margin: 0;
+		max-inline-size: 44ch;
+		font-size: var(--fs-step-1);
+		line-height: 1.62;
+		color: var(--muted);
+	}
+
+	.work-hero__figure {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	/* 01. SELECTED WORK */
+	.work-selected {
+		padding-block: var(--section-space);
+	}
+
+	.work-selected__header {
+		margin-block-end: var(--header-space);
+	}
+
+	.work-selected__list {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(4.5rem, 8vw, 7rem);
+	}
+
+	.work-feature {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(1.5rem, 3vw, 2.25rem);
+	}
+
+	.work-feature__meta {
+		align-items: start;
+		row-gap: 1.5rem;
+	}
+
+	.work-feature__heading {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.45rem;
+	}
+
+	.work-feature__heading h3,
+	.work-split__info h3 {
+		margin: 0;
+		font-size: var(--fs-step-6);
+		line-height: 1.02;
+		letter-spacing: -0.025em;
+	}
+
+	.work-feature__role {
+		margin: 0;
+		font-size: var(--fs-step-00);
+		color: var(--muted);
+	}
+
+	.work-feature__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.25rem;
+	}
+
+	.work-feature__desc {
+		margin: 0;
+		max-inline-size: 38ch;
+		font-size: var(--fs-step-1);
+		line-height: 1.62;
+		color: var(--muted);
+	}
+
+	.work-split {
+		--vl-gutter: clamp(1.75rem, 3.5vw, 3rem);
+		align-items: start;
+		row-gap: 2rem;
+	}
+
+	.work-split__info {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.75rem;
+	}
+
+	.work-split__figure {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	/* 02. IN PRACTICE */
+	.work-practice {
+		padding-block: var(--section-space);
+	}
+
+	.work-practice__header {
+		align-items: end;
+		row-gap: 1.5rem;
+		margin-block-end: var(--header-space);
+	}
+
+	/* 03. NEXT CHAPTER */
+	.editorial-work .next-chapter {
+		padding-block: var(--section-space);
+	}
+
+	.editorial-work .next-chapter__grid {
+		align-items: end;
+		row-gap: 2rem;
+	}
+
+	.editorial-work .next-chapter__body {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.25rem;
+	}
+
+	@container (max-width: 48rem) {
+		.work-split__figure {
+			order: -1;
 		}
-		.work-featured__tags {
-			display: flex;
-			justify-content: space-between;
-			color: oklab(44.952999999999996% 0 -0.00005);
-			opacity: 0.3;
-		}
-		.work-featured__link {
-			display: flex;
-			justify-content: center;
 
-			a {
-				display: inline-flex;
-				align-items: center;
-				text-decoration: none;
-				column-gap: 0.4rem;
-				font-size: var(--fs-step-3);
-				transition: all 0.5s ease;
-
-				&:hover {
-					border-bottom: 1px solid #2b2b2b;
-				}
-			}
-		}
-
-		img {
-			border-radius: 0.8em;
-			aspect-ratio: 16/9;
+		.work-figure__caption--end {
+			text-align: start;
 		}
 	}
 }

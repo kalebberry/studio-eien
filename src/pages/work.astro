@@ -4,110 +4,166 @@ import Navbar from '../components/astro/Navbar.astro';
 import Footer from '../components/astro/Footer.astro';
 import Button from '@/components/astro/button.astro';
 import WorkGallery from '../components/astro/WorkGallery.astro';
-import LinkArrow from '@/components/astro/linkArrowIcon.astro';
 ---
 
-<Layout title='Studio Eien' description='Work'>
-	<main class='eien-pattern'>
+<Layout title='Studio Eien — Work' description='Selected work and ongoing explorations by Studio Eien'>
+	<main class='editorial-work'>
 		<Navbar />
-		<section class='work-hero'>
-			<div class='container'>
-				<header>
-					<div class='hero__title'>
-						<span class='text-accent'>仕事と作品</span>
-						<h1>WORK</h1>
+
+		<!-- 00. WORK HERO -->
+		<section class='hero work-hero' aria-labelledby='work-hero-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='vl-composition'>
+					<div class='vl-grid work-hero__grid' vl-cols='12'>
+						<header class='work-hero__header' vl-col-span='6'>
+							<div class='title-stack'>
+								<span class='title-stack__jp text-accent' lang='ja'>さくひんしゅう</span>
+								<h1 id='work-hero-title'>WORK</h1>
+							</div>
+							<p class='work-hero__meta'>A Collection by Studio Eien</p>
+							<p class='work-hero__subtitle'>
+								A collection of ideas, digital experiences, and ongoing explorations. Each shaped
+								with intention, clarity, and care.
+							</p>
+							<Button content='Explore Projects' href='#selected-work' direction='down' />
+						</header>
+
+						<figure
+							class='work-hero__figure'
+							vl-offset='custom'
+							style='--vl-offset: 7;'
+							vl-col-span='5'>
+							<div class='work-plate work-plate--hero' vl-ratio='1/1' aria-hidden='true'></div>
+							<figcaption class='work-figure__caption'>Fig. 01 — Ideas Taking Form</figcaption>
+						</figure>
 					</div>
-					<p>
-						A selection of digital experiences shaped by strategy, restraint, and purpose. We design
-						and build systems that balance clarity and expression. Each project guided by the needs
-						of its audience and the values of its creator.
-					</p>
-				</header>
+				</div>
 			</div>
 		</section>
 
-		<div class='decoration' data-type='full-bleed'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__end'>
-					<p>SECTION: WORK ⟡ METHOD SIGNATURE: V.01</p>
+		<!-- 01. SELECTED WORK -->
+		<section id='selected-work' class='work-selected' aria-labelledby='selected-work-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>01 / Selected Work</span>
 				</div>
-			</div>
-		</div>
 
-		<section class='work-statement work-content'>
-			<div class='container flow-large' style='--space:4rem;' data-type='wide'>
-				<header>
-					<div class='work__title'>
-						<span class='text-accent'>プロジェクト一覧</span>
-						<h2>PROJECT INDEX</h2>
+				<header class='work-selected__header'>
+					<div class='title-stack'>
+						<span class='title-stack__jp' lang='ja'>さくひん</span>
+						<h2 id='selected-work-title' class='section-display'>Selected Work</h2>
 					</div>
 				</header>
-				<WorkGallery />
+
+				<div class='vl-composition work-selected__list'>
+					<!-- Project 01: Kangae (Full-width plate + split metadata) -->
+					<article class='work-feature'>
+						<a
+							href='/work/kangae'
+							class='work-plate work-plate--kangae'
+							vl-ratio='golden'
+							aria-label='View Kangae case study'></a>
+
+						<div class='vl-grid work-feature__meta' vl-cols='12'>
+							<div class='work-feature__heading' vl-col-span='6'>
+								<span class='editorial-meta'>Project 01</span>
+								<h3>Kangae</h3>
+								<p class='work-feature__role'>Developer Tools &amp; Learning</p>
+							</div>
+							<div
+								class='work-feature__copy'
+								vl-offset='custom'
+								style='--vl-offset: 7;'
+								vl-col-span='5'>
+								<p class='work-feature__desc'>
+									A philosophy for thinking and learning alongside AI.
+								</p>
+								<Button content='View Case Study' href='/work/kangae' />
+							</div>
+						</div>
+					</article>
+
+					<!-- Project 02: Vaelis (Asymmetric split) -->
+					<article class='vl-grid work-split' vl-cols='12'>
+						<div class='work-split__info' vl-col-span='5'>
+							<span class='editorial-meta'>Project 02</span>
+							<h3>Vaelis</h3>
+							<p class='work-feature__role'>Spatial Composition System</p>
+							<p class='work-feature__desc'>
+								A system for creating intentional digital compositions.
+							</p>
+							<Button content='View Case Study' href='/work/vaelis' />
+						</div>
+
+						<figure class='work-split__figure' vl-col-span='7'>
+							<a
+								href='/work/vaelis'
+								class='work-plate work-plate--vaelis'
+								vl-ratio='golden'
+								aria-label='View Vaelis case study'></a>
+							<figcaption class='work-figure__caption work-figure__caption--end'>
+								Fig. 02 — Vaelis
+							</figcaption>
+						</figure>
+					</article>
+				</div>
 			</div>
 		</section>
 
-		<section class='work-featured flow-large' style='--space:5rem;'>
-			<div class='container flow-large' style='--space:4rem;'>
-				<header>
-					<div class='work-featured__title'>
-						<span class='text-accent'>プロジェクト一覧</span>
-						<h2>FEATURED STUDY</h2>
+		<!-- 02. IN PRACTICE (Bento WorkGallery) -->
+		<section id='in-practice' class='work-practice' aria-labelledby='practice-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>02 / Ongoing Explorations</span>
+				</div>
+
+				<div class='vl-composition'>
+					<header class='vl-grid work-practice__header' vl-cols='12'>
+						<div class='title-stack' vl-col-span='7'>
+							<span class='title-stack__jp' lang='ja'>たんきゅう</span>
+							<h2 id='practice-title' class='section-display'>In Practice.</h2>
+						</div>
+						<p
+							class='section-intro'
+							vl-offset='custom'
+							style='--vl-offset: 8;'
+							vl-col-span='4'>
+							Smaller ideas and ongoing experiments from the studio.
+						</p>
+					</header>
+
+					<WorkGallery />
+				</div>
+			</div>
+		</section>
+
+		<!-- 03. NEXT CHAPTER -->
+		<section id='contact' class='next-chapter' aria-labelledby='work-conversion-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>03 / The Next Chapter</span>
+				</div>
+
+				<div class='vl-composition'>
+					<div class='vl-grid next-chapter__grid' vl-cols='12'>
+						<div class='title-stack' vl-col-span='7'>
+							<span class='title-stack__jp' lang='ja'>ものがたり</span>
+							<h2 id='work-conversion-title' class='section-display'>
+								Start Your<br />Story.
+							</h2>
+						</div>
+						<div
+							class='next-chapter__body'
+							vl-offset='custom'
+							style='--vl-offset: 8;'
+							vl-col-span='4'>
+							<p class='section-intro'>Let's create something meaningful, together.</p>
+							<Button content="Let's Work Together" href='/contact' />
+						</div>
 					</div>
-					<div>01 — 06</div>
-				</header>
-				<div class='flow-large'>
-					<h3>EXILIUM</h3>
-					<p>
-						A tactical RPG interface exploring how information, hierarchy, and atmosphere can
-						coexist without overwhelming the player.
-					</p>
-				</div>
-			</div>
-
-			<div class='container flow-large' data-type='wide'>
-				<img src='/assets/img/test.jfif' alt='Featured Study: Exilium' />
-				<div class='work-featured__tags'>
-					<div><p>INTERFACE DESIGN</p></div>
-					<div><p>UI SYSTEMS</p></div>
-					<div><p>2026</p></div>
-				</div>
-				<div class='work-featured__link'>
-					<Button content='EXPLORE CASE STUDY' />
 				</div>
 			</div>
 		</section>
-
-		<div class='decoration'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__end'>
-					<p>SECTION: PROJECT INDEX ⟡ METHOD SIGNATURE: V.02</p>
-				</div>
-			</div>
-		</div>
-
-		<section class='conversion container'>
-			<header class='flow'>
-				<div class='conversion__title'>
-					<span>サービス</span>
-					<h2>START YOUR STORY</h2>
-				</div>
-				<p>
-					Step into our creative process, where ideas become impact. Explore client case studies and
-					see how Studio Eien transforms visions into soulful, strategic web design.
-				</p>
-				<Button content='Lets Work Together' />
-			</header>
-		</section>
-		<div class='decoration'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__end'>
-					<p>SECTION: START YOUR STORY ⟡ METHOD SIGNATURE: V.03</p>
-				</div>
-			</div>
-		</div>
 
 		<Footer />
 	</main>

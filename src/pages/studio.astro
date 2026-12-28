@@ -5,142 +5,212 @@ import Footer from '../components/astro/Footer.astro';
 import Button from '@/components/astro/button.astro';
 ---
 
-<Layout title='Studio Eien' description='Studio'>
-	<main>
+<Layout title='Studio Eien — The Studio' description='An independent creative practice dedicated to thoughtful design, meaningful development, and continuous exploration.'>
+	<main class='editorial-studio'>
 		<Navbar />
-		<section class='studio-hero'>
-			<div class='container'>
-				<header>
-					<div class='hero__title'>
-						<span class='text-accent'>すたじお</span>
-						<h1>Our Studio</h1>
+
+		<!-- 00. HERO -->
+		<section class='hero studio-hero' aria-labelledby='studio-hero-title'>
+			<div class='vl-container' container-type='wide'>
+				<header class='studio-hero__header'>
+					<div class='title-stack'>
+						<span class='title-stack__jp text-accent' lang='ja'>スタジオ</span>
+						<h1 id='studio-hero-title'>THE STUDIO</h1>
 					</div>
 
-					<p>
-						Studio Eien is a frontend-focused design practice dedicated to building thoughtful
-						digital experiences. We work with businesses, creators, and artists to transform ideas
-						into structured, scalable websites that feel intentional and refined.
+					<p class='studio-hero__meta'>Independent Creative Practice</p>
+					<p class='studio-hero__subtitle'>
+						A space for thoughtful design, meaningful development, and continuous exploration.
 					</p>
+					<Button content='Our Philosophy' href='#philosophy' direction='down' />
 				</header>
-			</div>
-		</section>
 
-		<div class='decoration' data-type='full-bleed'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__end'>
-					<p>SECTION: STUDIO ⟡ METHOD SIGNATURE: V.01</p>
-				</div>
-			</div>
-		</div>
+				<div class='vl-composition studio-hero__visual'>
+					<div class='vl-grid studio-hero__split' vl-cols='12'>
+						<div class='studio-hero__statement' vl-col-span='4'>
+							<p class='studio-hero__tagline'>Built with care.<br />Made to endure.</p>
+							<p class='editorial-meta'>The Spirit of Eien.</p>
+						</div>
 
-		<section class='studio-story'>
-			<div class='container studio-story__grid' data-type='wide'>
-				<header class='studio-story__header'>
-					<div class='studio-story__title'>
-						<h3>
-							Studio Eien began with a simple idea: to help people bring their visions into the
-							world.
-						</h3>
+						<figure class='studio-figure' vl-col-span='8'>
+							<div class='studio-plate studio-plate--hero' vl-ratio='golden' aria-hidden='true'></div>
+							<figcaption class='studio-figure__caption studio-figure__caption--end'>
+								Fig. 01 — Beauty in Simplicity
+							</figcaption>
+						</figure>
 					</div>
-				</header>
-				<div class='studio-story__body flow-large'>
-					<p>
-						For artists, creatives, and businesses, a website can be more than a place to share
-						information. It can be a starting point, a home for their work, and an expression of who
-						they are.
-					</p>
-
-					<p>
-						The name Eien 永遠, meaning eternity in Japanese, draws inspiration from the quiet
-						beauty of Japanese forest shrines. Places shaped by time, where nature and craftsmanship
-						exist together, carrying a sense of permanence through generations.
-					</p>
-					<p>
-						That same appreciation for thoughtful creation shapes Studio Eien. It's a place to
-						explore ideas, practice our craft, and build digital experiences that feel personal,
-						expressive, and made to last.
-					</p>
 				</div>
 			</div>
 		</section>
 
-		<div class='decoration' data-type='full-bleed'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__end'>
-					<p>SECTION: STORY ⟡ METHOD SIGNATURE: V.02</p>
+		<!-- 01. OUR PHILOSOPHY -->
+		<section id='philosophy' class='studio-philosophy' aria-labelledby='philosophy-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>01 / Our Philosophy</span>
 				</div>
-			</div>
-		</div>
 
-		<section class='behind-studio'>
-			<div class='container behind-studio__grid' data-type='wide'>
-				<header class='behind-studio__header'>
-					<div class='behind-studio__title'>
-						<span class='text-accent'>つくりて</span>
-						<h3>Behind the studio.</h3>
+				<div class='vl-composition'>
+					<div class='vl-grid studio-philosophy__grid' vl-cols='12'>
+						<figure class='studio-figure' vl-col-span='5'>
+							<div class='studio-plate studio-plate--philosophy' vl-ratio='3/4' aria-hidden='true'></div>
+							<figcaption class='studio-figure__caption'>
+								Fig. 02 — The Meaning of Eien
+							</figcaption>
+						</figure>
+
+						<div class='studio-philosophy__body' vl-col-span='7'>
+							<div class='title-stack'>
+								<span class='title-stack__jp' lang='ja'>えいえん</span>
+								<h2 id='philosophy-title' class='section-display'>
+									Made With<br />Intention.
+								</h2>
+							</div>
+
+							<p class='studio-philosophy__lead'>Eien (えいえん) means eternity.</p>
+							<p class='section-intro'>
+								We believe meaningful design goes beyond passing trends. It begins with
+								understanding, takes shape through care, and endures through purpose.
+							</p>
+							<p class='section-intro'>
+								Every decision should contribute to something greater than appearance.
+							</p>
+						</div>
 					</div>
-				</header>
-				<figure class='behind-studio__picture'>
-					<img src='/assets/img/forest_shrine.jpg' alt='Quiet beauty of a Japanese forest shrine' />
-					<figcaption class='behind-studio__caption'>
-						<span>FIG. 01 — EIEN ARCHIVE</span>
-						<span>森の神社 ⟡ 2026</span>
-					</figcaption>
-				</figure>
-				<div class='behind-studio__bio flow-large'>
-					<p>
-						Studio Eien is an independent creative practice founded by Kaleb Berry, a frontend
-						developer with a love for design, technology, and the creative possibilities of the web.
-					</p>
-
-					<p>
-						My work is rooted in a love for bringing ideas to life through code. From thoughtful
-						layouts and expressive interactions to the systems that hold everything together, I
-						enjoy exploring how design and engineering can create experiences that feel both
-						beautiful and purposeful.
-					</p>
-					<p>
-						Studio Eien gives me the freedom to pursue that craft while working directly with people
-						who have something they want to share with the world. For me, the most rewarding part is
-						creating something together that they're genuinely excited to call their own.
-					</p>
 				</div>
 			</div>
 		</section>
 
-		<div class='decoration' data-type='full-bleed'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__end'>
-					<p>SECTION: STUDIO ⟡ METHOD SIGNATURE: V.01</p>
+		<!-- 02. OUR VALUES -->
+		<section id='values' class='studio-values' aria-labelledby='values-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>02 / What Guides Us</span>
 				</div>
-			</div>
-		</div>
 
-		<section class='conversion container'>
-			<header class='flow'>
-				<div class='conversion__title'>
-					<span>はじまり</span>
-					<h2>START YOUR STORY</h2>
-				</div>
-				<p>
-					Step into our creative process, where ideas become impact. Explore client case studies and
-					see how Studio Eien transforms visions into soulful, strategic web design.
-				</p>
-				<Button content='Lets Work Together' />
-			</header>
-		</section>
-		<div class='decoration'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__end'>
-					<p>SECTION: START YOUR STORY ⟡ METHOD SIGNATURE: V.03</p>
+				<div class='vl-composition'>
+					<header class='vl-grid studio-values__header' vl-cols='12'>
+						<div class='title-stack' vl-col-span='7'>
+							<span class='title-stack__jp' lang='ja'>かちかん</span>
+							<h2 id='values-title' class='section-display'>Our Values</h2>
+						</div>
+						<p
+							class='section-intro'
+							vl-offset='custom'
+							style='--vl-offset: 8;'
+							vl-col-span='4'>
+							The principles behind everything we design, build, and explore.
+						</p>
+					</header>
+
+					<ol class='values-ledger'>
+						<li class='vl-grid values-ledger__row' vl-cols='12'>
+							<div class='values-ledger__head' vl-col-span='6'>
+								<span class='editorial-index'>01</span>
+								<div class='values-ledger__title'>
+									<span class='values-ledger__jp' lang='ja'>めいかい</span>
+									<h3>Clarity</h3>
+								</div>
+							</div>
+							<p class='section-intro values-ledger__desc' vl-col-span='6'>
+								Find what matters. Remove what doesn't.
+							</p>
+						</li>
+
+						<li class='vl-grid values-ledger__row' vl-cols='12'>
+							<div class='values-ledger__head' vl-col-span='6'>
+								<span class='editorial-index'>02</span>
+								<div class='values-ledger__title'>
+									<span class='values-ledger__jp' lang='ja'>こうぞう</span>
+									<h3>Structure</h3>
+								</div>
+							</div>
+							<p class='section-intro values-ledger__desc' vl-col-span='6'>
+								Give ideas a foundation on which they can grow.
+							</p>
+						</li>
+
+						<li class='vl-grid values-ledger__row' vl-cols='12'>
+							<div class='values-ledger__head' vl-col-span='6'>
+								<span class='editorial-index'>03</span>
+								<div class='values-ledger__title'>
+									<span class='values-ledger__jp' lang='ja'>もくてき</span>
+									<h3>Purpose</h3>
+								</div>
+							</div>
+							<p class='section-intro values-ledger__desc' vl-col-span='6'>
+								Create with intention, not simply for appearance.
+							</p>
+						</li>
+					</ol>
 				</div>
 			</div>
-		</div>
+		</section>
+
+		<!-- 03. BEYOND THE PROJECT -->
+		<section id='exploring' class='studio-exploring' aria-labelledby='exploring-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>03 / Beyond The Project</span>
+				</div>
+
+				<div class='vl-composition'>
+					<div class='vl-grid studio-exploring__grid' vl-cols='12'>
+						<div class='studio-exploring__body' vl-col-span='6'>
+							<div class='title-stack'>
+								<span class='title-stack__jp' lang='ja'>たんきゅう</span>
+								<h2 id='exploring-title' class='section-display'>
+									Always<br />Exploring.
+								</h2>
+							</div>
+							<p class='section-intro'>
+								Studio Eien is more than a practice for building websites. It is a place to
+								question, experiment, and develop new ways of creating.
+							</p>
+							<Button content='Explore Our Work' href='/work' />
+						</div>
+
+						<figure class='studio-figure' vl-col-span='6'>
+							<div class='studio-plate studio-plate--exploring' vl-ratio='1/1' aria-hidden='true'></div>
+							<figcaption class='studio-figure__caption studio-figure__caption--end'>
+								Fig. 03 — The Ongoing Practice
+							</figcaption>
+						</figure>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 04. NEXT CHAPTER -->
+		<section id='contact' class='next-chapter' aria-labelledby='studio-conversion-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>04 / The Next Chapter</span>
+				</div>
+
+				<div class='vl-composition'>
+					<div class='vl-grid next-chapter__grid' vl-cols='12'>
+						<div class='title-stack' vl-col-span='7'>
+							<span class='title-stack__jp' lang='ja'>ものがたり</span>
+							<h2 id='studio-conversion-title' class='section-display'>
+								Start Your<br />Story.
+							</h2>
+						</div>
+						<div
+							class='next-chapter__body'
+							vl-offset='custom'
+							style='--vl-offset: 8;'
+							vl-col-span='4'>
+							<p class='section-intro'>
+								Shared values are the beginning of meaningful collaboration.
+							</p>
+							<Button content="Let's Work Together" href='/contact' />
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<Footer />
 	</main>
-
-	<Footer />
 </Layout>
