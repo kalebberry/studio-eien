@@ -4,204 +4,455 @@ import Navbar from '../components/astro/Navbar.astro';
 import Footer from '../components/astro/Footer.astro';
 
 const email = 'Kaleb.Berry@outlook.com';
-const subject = encodeURIComponent('Studio Eien — Project Inquiry');
-const body = encodeURIComponent(
-	`Hi Kaleb,\n\nI’d like to discuss a website project.\n\nProject / Brand:\nGoals:\nTimeline:\nBudget Range (optional):\nLinks / References:\n\nThanks!\n`,
-);
+const formEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '';
 
-const mailto = `mailto:${email}?subject=${subject}&body=${body}`;
+const interests = [
+	'Web Design',
+	'Frontend Development',
+	'Optimization',
+	'Integrations',
+	'Collaboration',
+	'Something Else',
+];
+
+const budgetRanges = [
+	'Under $2,500',
+	'$2,500 – $5,000',
+	'$5,000 – $10,000',
+	'$10,000+',
+	"Let's discuss",
+];
+
+// Only verified profiles are rendered (Footer socials currently use placeholder '#' hrefs)
+const verifiedLinks = [
+	{ label: 'GitHub', href: 'https://github.com/kalebberry' },
+	{ label: 'Email', href: `mailto:${email}` },
+];
 ---
 
 <Layout
 	title='Reach Out — Studio Eien'
-	description="Let's start a conversation. Reach out to Studio Eien for frontend architecture, design systems, and thoughtful web projects."
+	description="Every meaningful experience begins with a conversation. Reach out to Studio Eien to start a project or collaboration."
 >
-	<main>
+	<main class='editorial-contact'>
 		<Navbar />
 
-		<!-- Hero Section -->
-		<section class='hero hero-content contact-hero'>
-			<div class='container'>
-				<header>
-					<div class='hero__title'>
-						<span class='text-accent'>つながりましょう！</span>
-						<h1>Let's Connect</h1>
+		<!-- 00. HERO -->
+		<section class='hero contact-hero' aria-labelledby='contact-hero-title'>
+			<div class='vl-container' container-type='wide'>
+				<header class='contact-hero__header'>
+					<div class='title-stack'>
+						<span class='title-stack__jp text-accent' lang='ja'>お問い合わせ</span>
+						<h1 id='contact-hero-title'>REACH OUT.</h1>
 					</div>
 
-					<p>
-						Whether you have a project in mind, an idea taking shape, or simply want to connect, I'd
-						love to hear from you.
+					<p class='contact-hero__meta'>The Beginning of Something Meaningful</p>
+					<p class='contact-hero__subtitle'>
+						Every meaningful experience begins with a conversation. Tell us what you have in mind,
+						and let's explore what we could create together.
 					</p>
 				</header>
+
+				<div class='vl-composition contact-hero__visual'>
+					<div class='vl-grid contact-hero__split' vl-cols='12'>
+						<div class='contact-hero__statement' vl-col-span='4'>
+							<p class='contact-hero__tagline'>Good things<br />begin somewhere.</p>
+							<p class='editorial-meta'>Let This Be The Beginning.</p>
+						</div>
+
+						<figure class='contact-figure' vl-col-span='8'>
+							<div
+								class='contact-plate contact-plate--hero'
+								vl-ratio='golden'
+								aria-hidden='true'
+							></div>
+							<figcaption class='contact-figure__caption contact-figure__caption--end'>
+								Fig. 01 — New Beginnings
+							</figcaption>
+						</figure>
+					</div>
+				</div>
 			</div>
 		</section>
 
-		<!-- Method Divider -->
-		<div class='decoration' data-type='full-bleed'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__end'>
-					<p>SECTION: REACH OUT ⟡ METHOD SIGNATURE: V.01</p>
+		<!-- 01. YOUR PROJECT -->
+		<section id='inquiry' class='contact-project' aria-labelledby='project-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>01 / Your Project</span>
 				</div>
-			</div>
-		</div>
 
-		<!-- Main Contact Composition -->
-		<section class='contact-body'>
-			<div class='container contact-grid' data-type='wide'>
-				<!-- Primary Contact Column -->
-				<div class='contact-primary'>
-					<div class='contact-block'>
-						<span class='contact-label'>INQUIRIES & COLLABORATIONS</span>
-						<div class='contact-email-wrapper'>
-							<a
-								href={mailto}
-								class='contact-email-link'
-								aria-label={`Send email to Kaleb Berry at ${email}`}
-							>
-								<span>{email}</span>
-								<svg
-									class='contact-email-icon'
-									xmlns='http://www.w3.org/2000/svg'
-									viewBox='0 0 24 24'
-									fill='none'
-									stroke='currentColor'
-									stroke-width='2'
-									stroke-linecap='round'
-									stroke-linejoin='round'
-									aria-hidden='true'
-								>
-									<line x1='7' y1='17' x2='17' y2='7'></line>
-									<polyline points='7 7 17 7 17 17'></polyline>
-								</svg>
-							</a>
+				<div class='vl-composition'>
+					<div class='vl-grid contact-project__grid' vl-cols='12'>
+						<div class='contact-project__intro' vl-col-span='5'>
+							<div class='title-stack'>
+								<span class='title-stack__jp' lang='ja'>はじまり</span>
+								<h2 id='project-title' class='section-display'>
+									Tell Us<br />Your Story.
+								</h2>
+							</div>
+							<p class='section-intro'>
+								You don't need to have everything figured out. A small idea is often enough to get
+								started.
+							</p>
 
-							<button
-								type='button'
-								class='contact-copy-btn'
-								id='copyEmailBtn'
-								aria-label='Copy email address to clipboard'
+							<div class='contact-direct'>
+								<span class='editorial-meta'>Prefer Email?</span>
+								<a href={`mailto:${email}`} class='contact-direct__link'>
+									Email the studio ↗
+								</a>
+								<span class='contact-direct__addr'>{email}</span>
+							</div>
+						</div>
+
+						<div class='contact-form-wrap' vl-col-span='7'>
+							<form
+								id='inquiryForm'
+								class='inquiry-form'
+								method='POST'
+								action={formEndpoint || undefined}
+								data-endpoint={formEndpoint}
+								data-email={email}
+								novalidate
 							>
-								<svg
-									class='copy-icon'
-									xmlns='http://www.w3.org/2000/svg'
-									viewBox='0 0 24 24'
-									fill='none'
-									stroke='currentColor'
-									stroke-width='2'
-									stroke-linecap='round'
-									stroke-linejoin='round'
-									aria-hidden='true'
-								>
-									<rect x='9' y='9' width='13' height='13' rx='2' ry='2'></rect>
-									<path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'></path>
-								</svg>
-								<span class='copy-default'>Copy address</span>
-								<span class='copy-success' aria-live='polite'>Copied!</span>
-							</button>
+								<div class='form-honeypot' aria-hidden='true'>
+									<label for='inquiry-website'>Website</label>
+									<input
+										type='text'
+										id='inquiry-website'
+										name='website'
+										tabindex='-1'
+										autocomplete='off'
+									/>
+								</div>
+
+								<div class='form-field'>
+									<label for='inquiry-name' class='form-label'>
+										Your Name <span aria-hidden='true'>*</span>
+									</label>
+									<input
+										type='text'
+										id='inquiry-name'
+										name='name'
+										class='form-input'
+										placeholder='Full name'
+										autocomplete='name'
+										required
+										aria-describedby='error-name'
+									/>
+									<p id='error-name' class='form-error' role='alert' hidden></p>
+								</div>
+
+								<div class='form-field'>
+									<label for='inquiry-email' class='form-label'>
+										Email Address <span aria-hidden='true'>*</span>
+									</label>
+									<input
+										type='email'
+										id='inquiry-email'
+										name='email'
+										class='form-input'
+										placeholder='you@example.com'
+										autocomplete='email'
+										required
+										aria-describedby='error-email'
+									/>
+									<p id='error-email' class='form-error' role='alert' hidden></p>
+								</div>
+
+								<fieldset class='form-field form-fieldset'>
+									<legend class='form-label'>What Are You Interested In?</legend>
+									<div class='form-chips'>
+										{interests.map((interest) => (
+											<label class='chip-option'>
+												<input
+													type='checkbox'
+													name='interests'
+													value={interest}
+													class='chip-option__input'
+												/>
+												<span class='chip-option__label'>{interest}</span>
+											</label>
+										))}
+									</div>
+								</fieldset>
+
+								<div class='form-field'>
+									<label for='inquiry-budget' class='form-label'>
+										Estimated Budget <span class='form-optional'>(Optional)</span>
+									</label>
+									<select id='inquiry-budget' name='budget' class='form-select'>
+										<option value=''>Select a range</option>
+										{budgetRanges.map((range) => (
+											<option value={range}>{range}</option>
+										))}
+									</select>
+								</div>
+
+								<div class='form-field'>
+									<label for='inquiry-message' class='form-label'>
+										Tell Us About Your Idea <span aria-hidden='true'>*</span>
+									</label>
+									<textarea
+										id='inquiry-message'
+										name='message'
+										class='form-textarea'
+										rows='5'
+										placeholder='What would you like to create?'
+										required
+										aria-describedby='error-message'
+									></textarea>
+									<p id='error-message' class='form-error' role='alert' hidden></p>
+								</div>
+
+								<div class='form-actions'>
+									<button type='submit' class='inquiry-submit' id='inquirySubmit'>
+										<span class='inquiry-submit__text'>Send Inquiry</span>
+										<span aria-hidden='true'>↗</span>
+									</button>
+									<p class='form-privacy'>Your information is only used to respond to your inquiry.</p>
+								</div>
+
+								<div
+									id='inquiryStatus'
+									class='form-status'
+									role='status'
+									aria-live='polite'
+									hidden
+								></div>
+							</form>
 						</div>
 					</div>
-
-					<!-- Personal Note: Welcoming, grounded, and sincere -->
-					<div class='contact-personal-note'>
-						<p>
-							Studio Eien is an independent creative practice founded by Kaleb Berry. Every message
-							goes directly to my personal inbox, and I take time to read and respond to every note.
-						</p>
-					</div>
 				</div>
-
-				<!-- Editorial Guidelines / Prompts Column (Open broadsheet style) -->
-				<aside class='contact-guidelines'>
-					<header class='contact-guidelines__header'>
-						<span class='contact-label'>PROJECT GUIDELINES</span>
-						<h3>Helpful details to include in your note</h3>
-					</header>
-
-					<ol class='contact-prompts' role='list'>
-						<li>
-							<span class='prompt-num'>01</span>
-							<div>
-								<strong>The Vision & Scope</strong>
-								<p>
-									A few sentences about who you are, what you are creating, and what you hope this
-									website or system will accomplish.
-								</p>
-							</div>
-						</li>
-						<li>
-							<span class='prompt-num'>02</span>
-							<div>
-								<strong>Timing & Milestones</strong>
-								<p>Your ideal launch target or any scheduling constraints you have in mind.</p>
-							</div>
-						</li>
-						<li>
-							<span class='prompt-num'>03</span>
-							<div>
-								<strong>References & Materials</strong>
-								<p>
-									Any existing branding, design references, wireframes, or live sites whose craft
-									you admire.
-								</p>
-							</div>
-						</li>
-					</ol>
-
-					<div class='contact-guidelines__footer'>
-						<p>Clicking the email link opens a message draft with these prompts ready to go.</p>
-					</div>
-				</aside>
 			</div>
 		</section>
 
-		<!-- End Divider -->
-		<div class='decoration' data-type='full-bleed'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__end'>
-					<p>STUDIO EIEN ⟡ DIRECT COMMUNICATION</p>
+		<!-- 02. ELSEWHERE -->
+		<section id='elsewhere' class='contact-elsewhere' aria-labelledby='elsewhere-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>02 / Elsewhere</span>
+				</div>
+
+				<div class='vl-composition'>
+					<div class='vl-grid contact-elsewhere__grid' vl-cols='12'>
+						<figure class='contact-figure' vl-col-span='4'>
+							<div
+								class='contact-plate contact-plate--elsewhere'
+								vl-ratio='1/1'
+								aria-hidden='true'
+							></div>
+							<figcaption class='contact-figure__caption'>
+								Fig. 02 — Continuous Connection
+							</figcaption>
+						</figure>
+
+						<div
+							class='contact-elsewhere__body'
+							vl-offset='custom'
+							style='--vl-offset: 5;'
+							vl-col-span='7'
+						>
+							<div class='title-stack'>
+								<span class='title-stack__jp' lang='ja'>つながり</span>
+								<h2 id='elsewhere-title' class='section-display'>Stay Connected.</h2>
+							</div>
+							<p class='section-intro'>Follow the studio's ongoing work and explorations.</p>
+
+							<ul class='social-row'>
+								{verifiedLinks.map((item) => (
+									<li>
+										<a
+											href={item.href}
+											class='social-row__link'
+											target={item.href.startsWith('http') ? '_blank' : undefined}
+											rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+										>
+											{item.label} <span aria-hidden='true'>↗</span>
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					</div>
 				</div>
 			</div>
-		</div>
-	</main>
+		</section>
 
-	<Footer />
+		<!-- CLOSING STATEMENT -->
+		<section class='contact-closing' aria-label='Closing statement'>
+			<div class='vl-container' container-type='narrow'>
+				<div class='contact-closing__inner'>
+					<span class='contact-closing__jp jp-text' lang='ja'>永遠</span>
+					<p class='contact-closing__text'>Here's to creating something meaningful.</p>
+				</div>
+			</div>
+		</section>
+
+		<Footer isContactPage />
+	</main>
 </Layout>
 
 <script>
-	document.addEventListener('DOMContentLoaded', () => {
-		const copyBtn = document.getElementById('copyEmailBtn');
-		const emailAddress = 'Kaleb.Berry@outlook.com';
+	const form = document.getElementById('inquiryForm') as HTMLFormElement | null;
+	const submitBtn = document.getElementById('inquirySubmit') as HTMLButtonElement | null;
+	const statusEl = document.getElementById('inquiryStatus') as HTMLElement | null;
+	const formLoadedAt = Date.now();
+	const MIN_SUBMIT_MS = 3000;
 
-		if (copyBtn) {
-			copyBtn.addEventListener('click', async () => {
-				try {
-					await navigator.clipboard.writeText(emailAddress);
-					copyBtn.classList.add('is-copied');
-					setTimeout(() => {
-						copyBtn.classList.remove('is-copied');
-					}, 2200);
-				} catch (err) {
-					// Fallback for older environments
-					const textArea = document.createElement('textarea');
-					textArea.value = emailAddress;
-					textArea.style.position = 'fixed';
-					textArea.style.opacity = '0';
-					document.body.appendChild(textArea);
-					textArea.select();
-					try {
-						document.execCommand('copy');
-						copyBtn.classList.add('is-copied');
-						setTimeout(() => {
-							copyBtn.classList.remove('is-copied');
-						}, 2200);
-					} catch (e) {
-						console.warn('Clipboard copy failed:', e);
-					}
-					document.body.removeChild(textArea);
-				}
+	function setError(id: string, message: string, input: HTMLElement | null) {
+		const err = document.getElementById(id);
+		if (!err) return;
+		if (message) {
+			err.textContent = message;
+			err.hidden = false;
+			input?.setAttribute('aria-invalid', 'true');
+		} else {
+			err.textContent = '';
+			err.hidden = true;
+			input?.removeAttribute('aria-invalid');
+		}
+	}
+
+	function showStatus(message: string, variant: 'info' | 'success' | 'error', mailtoHref?: string) {
+		if (!statusEl) return;
+		statusEl.className = `form-status form-status--${variant}`;
+		statusEl.textContent = '';
+		const text = document.createElement('p');
+		text.textContent = message;
+		statusEl.appendChild(text);
+
+		if (mailtoHref) {
+			const link = document.createElement('a');
+			link.href = mailtoHref;
+			link.className = 'form-status__link';
+			link.textContent = 'Open prefilled email draft ↗';
+			statusEl.appendChild(link);
+		}
+		statusEl.hidden = false;
+	}
+
+	form?.addEventListener('submit', async (event) => {
+		event.preventDefault();
+
+		// Lightweight spam guards: honeypot + minimum human completion time
+		const honeypotInput = document.getElementById('inquiry-website') as HTMLInputElement | null;
+		if (honeypotInput?.value.trim()) {
+			return;
+		}
+		if (Date.now() - formLoadedAt < MIN_SUBMIT_MS) {
+			showStatus('Please take a moment to review your note before submitting.', 'info');
+			return;
+		}
+
+		const nameInput = document.getElementById('inquiry-name') as HTMLInputElement | null;
+		const emailInput = document.getElementById('inquiry-email') as HTMLInputElement | null;
+		const messageInput = document.getElementById('inquiry-message') as HTMLTextAreaElement | null;
+		const budgetInput = document.getElementById('inquiry-budget') as HTMLSelectElement | null;
+
+		const name = nameInput?.value.trim() ?? '';
+		const senderEmail = emailInput?.value.trim() ?? '';
+		const message = messageInput?.value.trim() ?? '';
+		const budget = budgetInput?.value ?? '';
+		const interests = Array.from(
+			form.querySelectorAll<HTMLInputElement>('input[name="interests"]:checked')
+		).map((el) => el.value);
+
+		let valid = true;
+		if (!name) {
+			setError('error-name', 'Please enter your name.', nameInput);
+			valid = false;
+		} else {
+			setError('error-name', '', nameInput);
+		}
+
+		const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+		if (!senderEmail) {
+			setError('error-email', 'Please enter your email address.', emailInput);
+			valid = false;
+		} else if (!emailRegex.test(senderEmail)) {
+			setError('error-email', 'Please enter a valid email address.', emailInput);
+			valid = false;
+		} else {
+			setError('error-email', '', emailInput);
+		}
+
+		if (!message) {
+			setError('error-message', 'Please tell us a little about your idea.', messageInput);
+			valid = false;
+		} else {
+			setError('error-message', '', messageInput);
+		}
+
+		if (!valid) {
+			showStatus('Please fix the highlighted fields before sending.', 'error');
+			return;
+		}
+
+		const endpoint = form.dataset.endpoint?.trim() ?? '';
+		const targetEmail = form.dataset.email ?? '';
+		const subject = encodeURIComponent(`Studio Eien — Inquiry from ${name}`);
+		const bodyText = encodeURIComponent(
+			[
+				`Name: ${name}`,
+				`Email: ${senderEmail}`,
+				interests.length ? `Interests: ${interests.join(', ')}` : '',
+				budget ? `Estimated Budget: ${budget}` : '',
+				'',
+				message,
+			]
+				.filter(Boolean)
+				.join('\n')
+		);
+		const mailtoHref = `mailto:${targetEmail}?subject=${subject}&body=${bodyText}`;
+
+		if (!endpoint) {
+			showStatus(
+				'Automated form delivery is not configured yet in this environment. No message was sent — please use the prefilled email draft below to reach Kaleb directly.',
+				'info',
+				mailtoHref
+			);
+			return;
+		}
+
+		if (submitBtn) {
+			submitBtn.disabled = true;
+			const label = submitBtn.querySelector('.inquiry-submit__text');
+			if (label) label.textContent = 'Sending...';
+		}
+
+		try {
+			const response = await fetch(endpoint, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+				body: JSON.stringify({
+					name,
+					email: senderEmail,
+					interests,
+					budget,
+					message,
+					website: honeypotInput?.value ?? '',
+				}),
 			});
+
+			if (!response.ok) {
+				throw new Error(`Submission failed (${response.status})`);
+			}
+
+			form.reset();
+			showStatus('Thank you for reaching out. Your inquiry has been received.', 'success');
+		} catch {
+			showStatus(
+				'Something went wrong while sending your inquiry. You can try again or send it via email below.',
+				'error',
+				mailtoHref
+			);
+		} finally {
+			if (submitBtn) {
+				submitBtn.disabled = false;
+				const label = submitBtn.querySelector('.inquiry-submit__text');
+				if (label) label.textContent = 'Send Inquiry';
+			}
 		}
 	});
 </script>

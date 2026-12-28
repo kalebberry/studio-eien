@@ -1,119 +1,130 @@
 ---
-type WorkItem = {
-	label: string;
-	client: string;
-	service: string;
-	description: string;
-	image: string;
-	link: string;
-};
+import { getCollection } from 'astro:content';
 
-const projects: WorkItem[] = [
-	{
-		label: "01",
-		client: "Exilium",
-		service: "Digital Experiences",
-		description:
-			"A tactical RPG interface design focusing on clarity and atmosphere.",
-		image: "https://ik.imagekit.io/sorudev/Studio%20Eien/Backgrounds/magazine_cover_manga_5__kFkAQWP5U.png?updatedAt=1708435704056",
-		link: "/work/exilium",
-	},
-	{
-		label: "02",
-		client: "Kitsune",
-		service: "Interface Systems",
-		description:
-			"Modern aesthetics meeting traditional folklore in this character showcase.",
-		image: "https://ik.imagekit.io/sorudev/Studio%20Eien/Backgrounds/magazine_cover_manga_aIgWKOCZh.png?updatedAt=1708435702457",
-		link: "/work/kitsune",
-	},
-	{
-		label: "03",
-		client: "Craft",
-		service: "Interactive Motion",
-		description:
-			"Minimalist portfolio template designed for digital craftsmen.",
-		image: "https://ik.imagekit.io/sorudev/Studio%20Eien/Backgrounds/magazine_cover_manga_6_pl5KrIjUA.png?updatedAt=1708435691450",
-		link: "/work/craft",
-	},
-	{
-		label: "04",
-		client: "Bunny",
-		service: "Performance",
-		description: "Playful mascot design and branding for a local cafe.",
-		image: "https://ik.imagekit.io/sorudev/Studio%20Eien/Backgrounds/manga_beautiful_7qMh10Vza.png?updatedAt=1708505549765",
-		link: "/work/bunny",
-	},
-	{
-		label: "05",
-		client: "Ronin",
-		service: "Content Architecture",
-		description:
-			"Forging a strong, silent visual identity for a security firm.",
-		image: "https://ik.imagekit.io/sorudev/Studio%20Eien/Backgrounds/magazine_cover_manga_5__kFkAQWP5U.png?updatedAt=1708435704056",
-		link: "/work/ronin",
-	},
-	{
-		label: "06",
-		client: "Sakura",
-		service: "CMS Integration",
-		description:
-			"Delicate, eco-friendly packaging design for organic teas.",
-		image: "https://ik.imagekit.io/sorudev/Studio%20Eien/Backgrounds/magazine_cover_manga_aIgWKOCZh.png?updatedAt=1708435702457",
-		link: "/work/sakura",
-	},
+export interface Props {
+	collection?: 'featured' | 'practice' | 'all';
+}
+
+const { collection = 'practice' } = Astro.props;
+
+const entries = (await getCollection('work'))
+	.filter((entry) => entry.data.published !== false)
+	.filter((entry) => (collection === 'all' ? true : entry.data.collection === collection))
+	.sort((a, b) => a.data.order - b.data.order);
+
+const fallbackGradients = [
+	'linear-gradient(145deg, hsl(145, 10%, 24%) 0%, hsl(140, 8%, 14%) 100%)',
+	'linear-gradient(145deg, hsl(32, 16%, 34%) 0%, hsl(24, 10%, 16%) 100%)',
+	'linear-gradient(145deg, hsl(210, 8%, 36%) 0%, hsl(215, 10%, 18%) 100%)',
+	'linear-gradient(145deg, hsl(40, 12%, 44%) 0%, hsl(32, 10%, 22%) 100%)',
 ];
 
+const projects = entries.map((entry, idx) => ({
+	label: String(idx + 1).padStart(2, '0'),
+	client: entry.data.title,
+	service: entry.data.category ?? entry.data.subtitle,
+	description: entry.data.tagline,
+	image: entry.data.heroImage,
+	gradient: entry.data.heroGradient ?? fallbackGradients[idx % fallbackGradients.length],
+	link: `/work/${entry.id}`,
+}));
+
 // Get unique categories for the filter
-const categories = ["All", ...new Set(projects.map((p) => p.service))];
+const categories = ['All', ...new Set(projects.map((p) => p.service))];
 ---
 
-<div class="gallery-wrapper">
-	<div class="filter-bar">
-		{
-			categories.map((cat, i) => (
-				<button
-					class={`filter-btn ${i === 0 ? "active" : ""}`}
-					data-filter={cat}
-					aria-label={`Filter by ${cat}`}
-				>
-					{cat}
-				</button>
-			))
-		}
-	</div>
+{projects.length === 0 ? (
+	<p class='gallery-empty'>
+		New studies and explorations are in progress. Add a published <code>.mdx</code> entry to{' '}
+		<code>src/content/work/</code> with <code>collection: "practice"</code> to display it here and
+		automatically generate its <code>/work/[slug]</code> page.
+	</p>
+) : (
+	<div class='gallery-wrapper'>
+		{categories.length > 2 && (
+			<div class='filter-bar'>
+				{categories.map((cat, i) => (
+					<button
+						class={`filter-btn ${i === 0 ? 'active' : ''}`}
+						data-filter={cat}
+						aria-label={`Filter by ${cat}`}>
+						{cat}
+					</button>
+				))}
+			</div>
+		)}
 
-	<div class="work-grid">
-		{
-			projects.map((p) => (
-				<article class="work-card" data-category={p.service}>
-					<a href={p.link} class="work-card__link">
-						<div
-							class="work-card__bg"
-							style={`background-image: url(${p.image})`}
-						/>
-						<div class="work-card__overlay" />
-						<div class="work-card__content">
-							<div class="work-card__top">
-								<span class="work-card__label">{p.label}</span>
-								<span class="work-card__service">
-									{p.service}
-								</span>
-							</div>
-							<div class="work-card__main">
-								<h3 class="work-card__client">{p.client}</h3>
-								<p class="work-card__desc">{p.description}</p>
-							</div>
-							<div class="work-card__action">
-								<span class="btn-cta">View Case Study</span>
-							</div>
-						</div>
-					</a>
-				</article>
-			))
-		}
+		<div class='vl-composition'>
+			<div class='vl-grid work-grid' vl-cols='12'>
+				{projects.map((p, i) => {
+					const span = i % 4 === 0 || i % 4 === 3 ? '7' : '5';
+					return (
+						<article
+							class={`work-card ${i % 4 === 0 || i % 4 === 3 ? 'work-card--wide' : ''}`}
+							data-category={p.service}
+							vl-col-span={span}>
+							<a href={p.link} class='work-card__link'>
+								<div
+									class='work-card__bg'
+									style={`background: ${p.gradient};`}
+								/>
+								<div class='work-card__overlay' />
+								<div class='work-card__content'>
+									<div class='work-card__top'>
+										<span class='work-card__label'>{p.label}</span>
+										<span class='work-card__service'>{p.service}</span>
+									</div>
+									<div class='work-card__main'>
+										<h3 class='work-card__client'>{p.client}</h3>
+										<p class='work-card__desc'>{p.description}</p>
+									</div>
+									<div class='work-card__action'>
+										<span class='btn-cta'>
+											View Case Study
+											<svg
+												xmlns='http://www.w3.org/2000/svg'
+												width='1em'
+												height='1em'
+												viewBox='0 0 24 24'
+												aria-hidden='true'>
+												<g
+													fill='none'
+													stroke='currentColor'
+													stroke-linecap='round'
+													stroke-linejoin='round'
+													stroke-width='2'>
+													<path
+														class='path-box'
+														stroke-dasharray='64'
+														stroke-dashoffset='64'
+														d='M4 12v7c0 0.55 0.45 1 1 1h14c0.55 0 1 -0.44 1 -1v-14c0 -0.55 -0.45 -1 -1 -1h-14c-0.55 0 -1 0.45 -1 1Z'
+													/>
+													<path
+														class='path-arrow'
+														stroke-dasharray='6'
+														stroke-dashoffset='6'
+														d='M14 12l-3 -3M14 12l-3 3'
+													/>
+												</g>
+											</svg>
+										</span>
+									</div>
+								</div>
+							</a>
+						</article>
+					);
+				})}
+			</div>
+		</div>
+
+		<p class='gallery-empty'>
+			More studies and explorations are in progress. Add a published <code>.mdx</code> entry to{' '}
+			<code>src/content/work/</code> with <code>collection: "practice"</code> and{' '}
+			<code>template: "editorial"</code> to display it here and automatically generate its{' '}
+			<code>/work/[slug]</code> page.
+		</p>
 	</div>
-</div>
+)}
 
 <script>
 	const filterButtons = document.querySelectorAll(".filter-btn");
@@ -141,6 +152,23 @@ const categories = ["All", ...new Set(projects.map((p) => p.service))];
 </script>
 
 <style>
+	.gallery-empty {
+		margin: 0;
+		padding: clamp(1.5rem, 3vw, 2.5rem);
+		border: 1px dashed color-mix(in oklch, var(--text) 20%, transparent);
+		border-radius: 0.75rem;
+		font-size: var(--fs-step-0);
+		line-height: 1.7;
+		color: var(--muted);
+		max-inline-size: 62ch;
+	}
+
+	.gallery-note {
+		margin: 0;
+		font-size: var(--fs-step-00);
+		color: var(--muted);
+	}
+
 	.gallery-wrapper {
 		display: flex;
 		flex-direction: column;
@@ -177,22 +205,25 @@ const categories = ["All", ...new Set(projects.map((p) => p.service))];
 		}
 	}
 
+	@keyframes draw-cta {
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+
 	.work-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-		gap: var(--spacing-24, 1.5rem);
+		--vl-gutter: clamp(1rem, 2vw, 1.5rem);
+		row-gap: clamp(1rem, 2vw, 1.5rem);
 	}
 
 	.work-card {
 		position: relative;
-		aspect-ratio: 3/4;
-		border-radius: 12px;
+		min-block-size: clamp(16rem, 22vw, 21rem);
+		border-radius: 0.75rem;
 		overflow: hidden;
 		background: #111;
 		border: 1px solid rgba(255, 255, 255, 0.1);
-		transition:
-			transform 0.3s ease,
-			box-shadow 0.3s ease;
+		transition: transform 0.3s ease;
 
 		&.hidden {
 			display: none;
@@ -200,16 +231,10 @@ const categories = ["All", ...new Set(projects.map((p) => p.service))];
 
 		&:hover {
 			transform: translateY(-4px);
-			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 
 			.work-card__bg {
-				transform: scale(1.05);
-				opacity: 0.6;
-			}
-
-			.btn-cta {
-				background: #fff;
-				color: #000;
+				transform: scale(1.04);
+				opacity: 0.55;
 			}
 		}
 	}
@@ -280,25 +305,63 @@ const categories = ["All", ...new Set(projects.map((p) => p.service))];
 
 	.work-card__client {
 		font-family: "Familjen Grotesk", sans-serif;
-		font-size: 2rem;
+		font-size: 1.5rem;
 		font-weight: bold;
 		color: #fff;
-		margin-bottom: 0.5rem;
+		margin-bottom: 0.35rem;
 	}
 
 	.work-card__desc {
-		font-size: 0.9375rem;
+		font-size: 0.875rem;
 		color: rgba(255, 255, 255, 0.8);
 		line-height: 1.5;
 	}
 
 	.btn-cta {
-		display: inline-block;
-		padding: 0.5rem 1rem;
+		display: inline-flex;
+		align-items: center;
+		padding: 0.45rem 0.9rem;
 		border: 1px solid rgba(255, 255, 255, 0.3);
 		border-radius: 5px;
-		font-size: 0.875rem;
+		font-size: 0.8125rem;
 		color: #fff;
 		transition: all 0.3s ease;
+
+		svg {
+			width: 0;
+			opacity: 0;
+			margin-left: 0;
+			overflow: visible;
+			transition: all 0.3s ease;
+			transform: translateY(1px);
+		}
+
+		&:hover {
+			background: #fff;
+			color: #000;
+
+			svg {
+				width: 1em;
+				opacity: 1;
+				margin-left: 0.5rem;
+			}
+
+			.path-box {
+				animation: draw-cta 0.6s forwards;
+			}
+
+			.path-arrow {
+				animation: draw-cta 0.3s 0.6s forwards;
+			}
+		}
+	}
+
+	.btn-cta .path-box,
+	.btn-cta .path-arrow {
+		stroke-dashoffset: 64;
+	}
+
+	.btn-cta .path-arrow {
+		stroke-dashoffset: 6;
 	}
 </style>

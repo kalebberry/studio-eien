@@ -35,6 +35,9 @@ const { description } = Astro.props;
     gsap.registerPlugin(ScrollTrigger);
 
     document.addEventListener('DOMContentLoaded', () => {
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
       // --- 1. Hero Entrance Animation ---
       const hero = document.querySelector('.hero');
       if (hero) {
@@ -44,7 +47,7 @@ const { description } = Astro.props;
         });
 
         const title = hero.querySelector('h1');
-        const subtitle = hero.querySelector('p');
+        const subtitles = hero.querySelectorAll('p, .btn-wrapper');
         const jpText = hero.querySelector('.text-accent');
         const nav = document.querySelector('nav');
 
@@ -73,9 +76,9 @@ const { description } = Astro.props;
           );
         }
 
-        // 3. Subtitle: Gentle rise
-        if (subtitle) {
-          heroTl.from(subtitle, { y: 30, opacity: 0 }, '-=1.8');
+        // 3. Tagline, Subtitle & CTA: Gentle staggered rise
+        if (subtitles.length > 0) {
+          heroTl.from(subtitles, { y: 30, opacity: 0, stagger: 0.12 }, '-=1.8');
         }
 
         // 4. Nav: Fades in softly from top
@@ -85,15 +88,36 @@ const { description } = Astro.props;
       }
 
       // --- 2. Staggered Animation for All Main Content Sections on Scroll ---
-      const animatedSections = gsap.utils.toArray<Element>('main > section');
+      const animatedSections = gsap.utils.toArray<Element>('main > section:not(.hero)');
 
       animatedSections.forEach((section) => {
+        const innerTargets = section.querySelectorAll(
+          '.section-marker, .selected-work__header, .work-selected__header, .vl-composition > header, .project-plate, .project-info, .work-feature, .work-split__info, .work-split__figure, .work-card, .studio-hero__visual, .studio-figure, .studio-philosophy__body, .values-ledger > li, .studio-exploring__body, .contact-hero__visual, .contact-project__intro, .contact-form-wrap, .contact-figure, .contact-elsewhere__body, .contact-closing__inner, .cs-hero-plate, .cs-meta__grid, .cs-overview__grid, .cs-pullquote, .cs-block-dominant, .cs-block-offset, .cs-highlights-row, .cs-showcase__entry, .cs-reflections__grid, .cs-related__single, .cs-related__card, .process-diagram, .process-ledger > li, .services-grid > li, .next-chapter__grid',
+        );
+
+        if (innerTargets.length > 0) {
+          innerTargets.forEach((el) => {
+            gsap.from(el, {
+              y: 28,
+              opacity: 0,
+              duration: 1.0,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 88%',
+                once: true,
+              },
+            });
+          });
+          return;
+        }
+
         if (section.children.length === 0) return;
 
         gsap.from(section.children, {
           y: 30,
           opacity: 0,
-          duration: 1.2,
+          duration: 1.1,
           ease: 'power3.out',
           stagger: 0.1,
           scrollTrigger: {
@@ -136,6 +160,7 @@ const { description } = Astro.props;
             once: true,
           },
         });
+      });
       });
     });
   </script>

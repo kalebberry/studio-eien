@@ -16,10 +16,10 @@ deliverables:
 heroImage: "https://ik.imagekit.io/sorudev/Studio%20Eien/Backgrounds/forest_shrine1_8CHVgJTxRh.png?updatedAt=1794727812644"
 heroImageAlt: "Forest shrine with playful artistic ambiance"
 order: 4
-accentColor: "oklch(0.55 0.22 25)"
+accentColor: "oklch(0.22 0.01 345)"
 nextProject:
-  slug: "koshi"
-  title: "Kōshi"
+  slug: "vaelis"
+  title: "Vaelis"
   tagline: "Structure creates space for creativity."
   thumbnail: "https://ik.imagekit.io/sorudev/Studio%20Eien/Backgrounds/mountain_INo60XpUz.png?updatedAt=1794727824146"
 ---

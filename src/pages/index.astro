@@ -3,226 +3,245 @@ import Layout from '../layouts/DefaultLayout.astro';
 import Navbar from '../components/astro/Navbar.astro';
 import Footer from '../components/astro/Footer.astro';
 import Button from '@/components/astro/button.astro';
-import ExpandingCard from '../components/astro/expandingCard.astro';
 ---
 
 <Layout title='Studio Eien' description='Welcome to Studio Eien'>
-	<main>
+	<main class='editorial-home'>
 		<Navbar />
-		<section class='hero'>
-			<div class='container'>
-				<header>
+
+		<!-- 00. HERO -->
+		<section class='hero' aria-labelledby='hero-title'>
+			<div class='vl-container' container-type='wide'>
+				<header class='hero__header'>
 					<div class='hero__title'>
-						<span class='text-accent'>エターニティー</span>
-						<h1>STUDIO EIEN</h1>
+						<span class='hero__jp text-accent' lang='ja'>エターニティー</span>
+						<h1 id='hero-title'>STUDIO EIEN</h1>
 					</div>
-					<p>
+
+					<p class='hero__meta'>Independent Creative Studio</p>
+					<p class='hero__subtitle'>
 						We craft timeless digital experiences for businesses, content creators, and artists.
-						Studio Eien helps you take the first steps toward building an online presence that
-						embodies your vision. The presence that tells the world what you stand for.
 					</p>
+					<Button content='Explore Our Work' href='/work' />
 				</header>
 			</div>
 		</section>
 
-		<div class='decoration' data-type='full-bleed'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__end'>
-					<p>SECTION: STUDIO EIEN ⟡ METHOD SIGNATURE: V.01</p>
+		<!-- 01. SELECTED WORK -->
+		<section id='featured' class='selected-work' aria-labelledby='work-heading'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>01 / Selected Work</span>
+				</div>
+
+				<header class='selected-work__header'>
+					<div class='title-stack'>
+						<span class='title-stack__jp' lang='ja'>さくひん</span>
+						<h2 id='work-heading' class='section-display'>Selected Work</h2>
+					</div>
+				</header>
+
+				<div class='vl-composition work-list'>
+					<!-- Project 01: Kangae -->
+					<article class='vl-grid project-row' vl-cols='12'>
+						<a
+							href='/work/kangae'
+							class='project-plate project-plate--one'
+							vl-col-span='8'
+							vl-ratio='golden'
+							aria-label='View Kangae case study'>
+						</a>
+
+						<div class='project-info' vl-col-span='4'>
+							<span class='editorial-meta'>Project 01</span>
+							<h3>Kangae</h3>
+							<p class='project-info__role'>Developer Tools &amp; Learning</p>
+							<p class='project-info__desc'>
+								A philosophy for thinking and learning alongside AI.
+							</p>
+							<Button content='View Case Study' href='/work/kangae' />
+						</div>
+					</article>
+
+					<!-- Project 02: Vaelis -->
+					<article class='vl-grid project-row project-row--reverse' vl-cols='12'>
+						<div class='project-info' vl-col-span='4'>
+							<span class='editorial-meta'>Project 02</span>
+							<h3>Vaelis</h3>
+							<p class='project-info__role'>Spatial Composition System</p>
+							<p class='project-info__desc'>
+								A system for creating intentional digital compositions.
+							</p>
+							<Button content='View Case Study' href='/work/vaelis' />
+						</div>
+
+						<a
+							href='/work/vaelis'
+							class='project-plate project-plate--two'
+							vl-col-span='8'
+							vl-ratio='golden'
+							aria-label='View Vaelis case study'>
+						</a>
+					</article>
 				</div>
 			</div>
-		</div>
-
-		<section class='featured flow'>
-			<div class='container' data-type='wide'>
-				<header class='featured__title'>
-					<span class='text-accent'>注目プロジェクト</span>
-					<h2>Featured Projects</h2>
-				</header>
-			</div>
-			<ExpandingCard />
 		</section>
 
-		<section class='process'>
-			<div class='vl-container'>
+		<!-- 02. THE PROCESS -->
+		<section id='process' class='process-section' aria-labelledby='process-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>02 / The Process</span>
+				</div>
+
 				<div class='vl-composition'>
-					<header>
-						<div class='process__title'>
-							<span class='text-accent'>プロセス</span>
-							<h2>PROCESS</h2>
+					<header class='vl-grid process-section__header' vl-cols='12'>
+						<div class='title-stack' vl-col-span='7'>
+							<span class='title-stack__jp' lang='ja'>ぷろせす</span>
+							<h2 id='process-title' class='section-display'>
+								How It Takes<br />Shape.
+							</h2>
 						</div>
-						<p>
-							Every meaningful experience begins with Understanding. Our process brings your ideas
-							to life through thoughtful collaboration, purposeful design and careful attention to
-							detail.
+						<p
+							class='section-intro'
+							vl-offset='custom'
+							style='--vl-offset: 8;'
+							vl-col-span='4'>
+							Every meaningful experience begins with understanding. Our process brings ideas to
+							life.
 						</p>
 					</header>
 
-					<div class='process__content'>
-						<article class='process__content__card'>
-							<div>
-								<h3>I. Discovery</h3>
-								<p>Understanding your vision</p>
-								<p>
-									We begin by learning about your business, goals, and audience. Together, we
-									establish a clear direction for your project.
-								</p>
-							</div>
-
-							<div>
-								<h3>II. Design & Dev</h3>
-								<p>Bringing ideas to life</p>
-								<p>
-									We transform your vision into a thoughtful digital experience, combining
-									intentional design with clean, modern development.
-								</p>
-							</div>
-						</article>
-
-						<article class='process__content__card'>
-							<div>
-								<h3>III. Revision & Refine</h3>
-								<p>Perfecting the details</p>
-								<p>
-									We refine the design, interactions, and functionality to ensure everything feels
-									cohesive and works as intended.
-								</p>
-							</div>
-							<div>
-								<h3>IV. Launch</h3>
-								<p>Ready for the world.</p>
-								<p>
-									Once everything is reviewed and tested, we bring your website online ensuring it's
-									ready to welcome your audience.
-								</p>
-							</div>
-						</article>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<div class='decoration' data-type='full-bleed'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__end'>
-					<p>SECTION: PROCESS ⟡ METHOD SIGNATURE: V.01</p>
-				</div>
-			</div>
-		</div>
-
-		<section class='quote'>
-			<div class='container' data-type='full-bleed'>
-				<div class='quote__content'>
-					<h4>
-						<span class='jp-text'>永遠</span>Eternity
-					</h4>
-					<p>
-						(Noun) — which may take the genitive case particle no, Na-adjective (keiyōdōshi).
-						Eternity; perpetuity; permanence; immortality.
-					</p>
-				</div>
-			</div>
-		</section>
-
-		<section class='services' aria-labelledby='services-title'>
-			<div class='vl-container'>
-				<!-- Introduction -->
-				<header class='services__header vl-composition'>
-					<div class='vl-grid' vl-cols='12'>
-						<div class='services__intro' vl-col-span='7'>
-							<div class='services__title'>
-								<span lang='ja'>サービス</span>
-								<h2 id='services-title'>SERVICES</h2>
-							</div>
-
-							<p>
-								Studio Eien creates digital experiences built to last and evolve with your business.
-								Every service is approached with intention, clarity, and care.
-							</p>
-						</div>
-
-						<figure class='services__visual' vl-col-span='5'>
-							<img
-								src='https://ik.imagekit.io/sorudev/Studio%20Eien/Backgrounds/hiroko-nishimura-Eom7vIPqg6I-unsplash_Kg20b3IFk.jpg'
-								alt=''
-								loading='lazy'
-								decoding='async'
-							/>
+					<div class='vl-grid process-section__body' vl-cols='12'>
+						<figure class='process-diagram' vl-col-span='5'>
+							<div class='process-diagram__canvas' aria-hidden='true'></div>
+							<figcaption class='process-diagram__caption'>
+								Clarity. Expression. Execution.
+							</figcaption>
 						</figure>
+
+						<ol
+							class='process-ledger'
+							vl-offset='custom'
+							style='--vl-offset: 6;'
+							vl-col-span='6'>
+							<li class='process-ledger__row'>
+								<span class='editorial-index'>01</span>
+								<div>
+									<h3>Discovery</h3>
+									<p>Understanding your vision.</p>
+								</div>
+							</li>
+							<li class='process-ledger__row'>
+								<span class='editorial-index'>02</span>
+								<div>
+									<h3>Design &amp; Dev</h3>
+									<p>Bringing ideas to life.</p>
+								</div>
+							</li>
+							<li class='process-ledger__row'>
+								<span class='editorial-index'>03</span>
+								<div>
+									<h3>Revision &amp; Refine</h3>
+									<p>Perfecting the details.</p>
+								</div>
+							</li>
+							<li class='process-ledger__row'>
+								<span class='editorial-index'>04</span>
+								<div>
+									<h3>Launch</h3>
+									<p>Ready for the world.</p>
+								</div>
+							</li>
+						</ol>
 					</div>
-				</header>
+				</div>
+			</div>
+		</section>
 
-				<!-- Capabilities -->
-				<div class='services__content vl-composition'>
-					<ul class='services__list vl-flow'>
-						<li class='services__item vl-grid' vl-cols='12'>
-							<span class='services__index' vl-col-span='1'>
-								01
-							</span>
-							<h3 vl-col-span='5'>Design</h3>
-							<p vl-col-span='6'>Structured interfaces built for clarity and usability.</p>
+		<!-- 03. OUR EXPERTISE / SERVICES -->
+		<section id='services' class='services-section' aria-labelledby='services-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>03 / Our Expertise</span>
+				</div>
+
+				<div class='vl-composition'>
+					<header class='vl-grid services-section__header' vl-cols='12'>
+						<div class='title-stack' vl-col-span='7'>
+							<span class='title-stack__jp' lang='ja'>サービス</span>
+							<h2 id='services-title' class='section-display'>Services</h2>
+						</div>
+						<p
+							class='section-intro'
+							vl-offset='custom'
+							style='--vl-offset: 8;'
+							vl-col-span='4'>
+							Digital experiences built to last and evolve with your business.
+						</p>
+					</header>
+
+					<ul class='vl-grid services-grid' vl-cols='12'>
+						<li class='services-grid__item' vl-col-span='6'>
+							<span class='editorial-index'>01</span>
+							<div>
+								<h3>Design</h3>
+								<p>Clarity and usability.</p>
+							</div>
 						</li>
-
-						<li class='services__item vl-grid' vl-cols='12'>
-							<span class='services__index' vl-col-span='1'>
-								02
-							</span>
-							<h3 vl-col-span='5'>Frontend</h3>
-							<p vl-col-span='6'>Modern frameworks engineered for scalable performance.</p>
+						<li class='services-grid__item' vl-col-span='6'>
+							<span class='editorial-index'>02</span>
+							<div>
+								<h3>Frontend</h3>
+								<p>Scalable modern development.</p>
+							</div>
 						</li>
-
-						<li class='services__item vl-grid' vl-cols='12'>
-							<span class='services__index' vl-col-span='1'>
-								03
-							</span>
-							<h3 vl-col-span='5'>Optimization</h3>
-							<p vl-col-span='6'>Optimized digital experiences for seamless browsing.</p>
+						<li class='services-grid__item' vl-col-span='6'>
+							<span class='editorial-index'>03</span>
+							<div>
+								<h3>Optimization</h3>
+								<p>Seamless digital experiences.</p>
+							</div>
 						</li>
-
-						<li class='services__item vl-grid' vl-cols='12'>
-							<span class='services__index' vl-col-span='1'>
-								04
-							</span>
-							<h3 vl-col-span='5'>Integrations</h3>
-							<p vl-col-span='6'>Unified systems connected through reliable APIs.</p>
+						<li class='services-grid__item' vl-col-span='6'>
+							<span class='editorial-index'>04</span>
+							<div>
+								<h3>Integrations</h3>
+								<p>Reliably connected systems.</p>
+							</div>
 						</li>
 					</ul>
 				</div>
 			</div>
 		</section>
 
-		<div class='decoration'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__start'>
-					<p>SECTION: SERVICES ⟡ METHOD SIGNATURE: V.02</p>
+		<!-- 04. THE NEXT CHAPTER -->
+		<section id='contact' class='next-chapter' aria-labelledby='conversion-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>04 / The Next Chapter</span>
 				</div>
-			</div>
-		</div>
 
-		<section class='conversion container'>
-			<header class='flow'>
-				<div class='conversion__title'>
-					<span>サービス</span>
-					<h2>START YOUR STORY</h2>
-				</div>
-				<p>
-					Step into our creative process, where ideas become impact. Explore client case studies and
-					see how Studio Eien transforms visions into soulful, strategic web design.
-				</p>
-				<Button content='Lets Work Together' />
-			</header>
-		</section>
-		<div class='decoration'>
-			<div class='container' data-type='full-bleed'>
-				<hr />
-				<div class='decoration__text__end'>
-					<p>SECTION: YOUR STORY ⟡ METHOD SIGNATURE: V.03</p>
+				<div class='vl-composition'>
+					<div class='vl-grid next-chapter__grid' vl-cols='12'>
+						<div class='title-stack' vl-col-span='7'>
+							<span class='title-stack__jp' lang='ja'>ものがたり</span>
+							<h2 id='conversion-title' class='section-display'>
+								Start Your<br />Story.
+							</h2>
+						</div>
+						<div
+							class='next-chapter__body'
+							vl-offset='custom'
+							style='--vl-offset: 8;'
+							vl-col-span='4'>
+							<p class='section-intro'>Let's create something meaningful, together.</p>
+							<Button content="Let's Work Together" href='/contact' />
+						</div>
+					</div>
 				</div>
 			</div>
-		</div>
+		</section>
 
 		<Footer />
 	</main>

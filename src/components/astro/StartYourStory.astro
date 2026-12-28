@@ -1,0 +1,61 @@
+---
+import Button from './button.astro';
+
+export interface Props {
+	markerLabel?: string;
+	japaneseLabel?: string;
+	heading?: string;
+	headingLineTwo?: string;
+	description?: string;
+	buttonText?: string;
+	buttonHref?: string;
+	id?: string;
+	headingId?: string;
+}
+
+const {
+	markerLabel = 'The Next Chapter',
+	japaneseLabel = 'ものがたり',
+	heading = 'Start Your',
+	headingLineTwo = 'Story.',
+	description = "Let's create something meaningful, together.",
+	buttonText = "Let's Work Together",
+	buttonHref = '/contact',
+	id = 'contact',
+	headingId = 'next-chapter-title',
+} = Astro.props;
+---
+
+<section id={id} class='next-chapter' aria-labelledby={headingId}>
+	<div class='vl-container' container-type='wide'>
+		<div class='section-marker'>
+			<span class='section-marker__label'>{markerLabel}</span>
+		</div>
+
+		<div class='vl-composition'>
+			<div class='vl-grid next-chapter__grid' vl-cols='12'>
+				<div class='title-stack' vl-col-span='7'>
+					{japaneseLabel && <span class='title-stack__jp' lang='ja'>{japaneseLabel}</span>}
+					<h2 id={headingId} class='section-display'>
+						{heading}
+						{headingLineTwo && (
+							<>
+								<br />
+								{headingLineTwo}
+							</>
+						)}
+					</h2>
+				</div>
+
+				<div
+					class='next-chapter__body'
+					vl-offset='custom'
+					style='--vl-offset: 8;'
+					vl-col-span='4'>
+					<p class='section-intro'>{description}</p>
+					<Button content={buttonText} href={buttonHref} />
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

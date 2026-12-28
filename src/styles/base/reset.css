@@ -23,6 +23,12 @@
     scrollbar-color: var(--border-weak) transparent;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   @supports not (scrollbar-color: auto) {
     ::-webkit-scrollbar {
       width: 8px;

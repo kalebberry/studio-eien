@@ -5,7 +5,7 @@
   color-scheme: light;
   --background: hsl(45, 29%, 97%);
   --text: hsl(345, 6%, 13%);
-  --accent: hsl(0, 65%, 49%);
+  --accent: hsl(345, 6%, 13%);
   --muted: #6F6F6F;
   --border: hsl(345, 6%, 13%);
   --border-weak: #D9D9D9;
@@ -15,7 +15,7 @@
   color-scheme: dark;
   --background: #0B0B0B;
   --text: #EFEFEF;
-  --accent: hsl(0, 65%, 49%);
+  --accent: #EFEFEF;
   --muted: #A0A0A0;
   --border: #EFEFEF;
   --border-weak: #2A2A2A;

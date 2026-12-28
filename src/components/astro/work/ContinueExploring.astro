@@ -1,0 +1,107 @@
+---
+import Button from '../button.astro';
+
+export interface RelatedProject {
+	slug: string;
+	title: string;
+	japaneseTitle?: string;
+	category?: string;
+	subtitle?: string;
+	tagline?: string;
+	heroGradient?: string;
+	heroImage?: string;
+	heroImageAlt?: string;
+}
+
+export interface Props {
+	marker?: string;
+	items: RelatedProject[];
+}
+
+const { marker = '04 / Continue Exploring', items } = Astro.props;
+const visible = items.slice(0, 3);
+const fallbackGradients = [
+	'linear-gradient(145deg, hsl(38, 12%, 68%) 0%, hsl(32, 10%, 44%) 100%)',
+	'linear-gradient(145deg, hsl(145, 10%, 28%) 0%, hsl(140, 8%, 16%) 100%)',
+	'linear-gradient(145deg, hsl(210, 8%, 58%) 0%, hsl(215, 10%, 34%) 100%)',
+];
+---
+
+{visible.length > 0 && (
+	<section class='cs-related' aria-labelledby='continue-exploring-title'>
+		<div class='vl-container' container-type='wide'>
+			<div class='section-marker'>
+				<span class='section-marker__label'>{marker}</span>
+			</div>
+			<h2 id='continue-exploring-title' class='sr-only'>Continue Exploring</h2>
+
+			<div class='vl-composition'>
+				{visible.length === 1 && (
+					<article class='vl-grid cs-related__single' vl-cols='12'>
+						<a
+							href={`/work/${visible[0].slug}`}
+							class='cs-plate cs-related__plate'
+							vl-col-span='7'
+							vl-ratio='golden'
+							style={`background: ${visible[0].heroGradient ?? fallbackGradients[0]};`}
+							aria-label={`View ${visible[0].title} case study`}>
+						</a>
+						<div class='cs-related__info' vl-col-span='5'>
+							<span class='editorial-meta'>Next Project</span>
+							<h3>{visible[0].title}</h3>
+							<p class='cs-related__category'>{visible[0].category ?? visible[0].subtitle}</p>
+							{visible[0].tagline && <p class='cs-related__desc'>{visible[0].tagline}</p>}
+							<Button content='View Case Study' href={`/work/${visible[0].slug}`} />
+						</div>
+					</article>
+				)}
+
+				{visible.length === 2 && (
+					<div class='vl-grid cs-related__pair' vl-cols='12'>
+						{visible.map((item, i) => (
+							<article
+								class='cs-related__card'
+								vl-col-span={i === 0 ? '7' : '5'}>
+								<a
+									href={`/work/${item.slug}`}
+									class='cs-plate cs-related__plate'
+									vl-ratio={i === 0 ? 'golden' : '4/3'}
+									style={`background: ${item.heroGradient ?? fallbackGradients[i % fallbackGradients.length]};`}
+									aria-label={`View ${item.title} case study`}>
+								</a>
+								<div class='cs-related__card-meta'>
+									<span class='editorial-meta'>{`0${i + 1}`}</span>
+									<h3>{item.title}</h3>
+									<p class='cs-related__category'>{item.category ?? item.subtitle}</p>
+									<Button content='View Case Study' href={`/work/${item.slug}`} />
+								</div>
+							</article>
+						))}
+					</div>
+				)}
+
+				{visible.length === 3 && (
+					<div class='vl-grid cs-related__trio' vl-cols='12'>
+						{visible.map((item, i) => (
+							<article class='cs-related__card' vl-col-span='4'>
+								<a
+									href={`/work/${item.slug}`}
+									class='cs-plate cs-related__plate'
+									vl-ratio='4/3'
+									style={`background: ${item.heroGradient ?? fallbackGradients[i % fallbackGradients.length]};`}
+									aria-label={`View ${item.title} case study`}>
+								</a>
+								<div class='cs-related__card-meta'>
+									<span class='editorial-meta'>{`0${i + 1}`}</span>
+									<h3>{item.title}</h3>
+									<p class='cs-related__category'>{item.category ?? item.subtitle}</p>
+									<Button content='View Case Study' href={`/work/${item.slug}`} />
+								</div>
+							</article>
+						))}
+					</div>
+				)}
+			</div>
+		</div>
+	</section>
+)}

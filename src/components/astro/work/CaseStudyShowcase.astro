@@ -1,0 +1,578 @@
+---
+import Button from '../button.astro';
+
+export interface MediaPlate {
+	src?: string;
+	alt?: string;
+	gradient?: string;
+	ratio?: '16/9' | '4/3' | '1/1' | 'square' | '3/4' | 'golden' | 'silver';
+	caption?: string;
+	label?: string;
+}
+
+export interface DemoStep {
+	id: string;
+	tab: string;
+	promptLabel?: string;
+	prompt: string;
+	codeLabel?: string;
+	codeLines?: string[];
+	hint?: string;
+	response?: string;
+}
+
+export interface ShowcaseEntry {
+	type:
+		| 'guided-demo'
+		| 'interactive-demo'
+		| 'responsive-preview'
+		| 'static'
+		| 'video'
+		| 'comparison'
+		| 'composition-experiment';
+	title: string;
+	description?: string;
+	caption?: string;
+	demoLabel?: string;
+	isPlaceholder?: boolean;
+	placeholderNotice?: string;
+	externalUrl?: string;
+	externalLabel?: string;
+	steps?: DemoStep[];
+	plate?: MediaPlate;
+	gallery?: MediaPlate[];
+	before?: MediaPlate;
+	after?: MediaPlate;
+	videoSrc?: string;
+	videoPoster?: string;
+}
+
+export interface Props {
+	marker?: string;
+	japaneseLabel?: string;
+	title: string;
+	intro?: string;
+	entries: ShowcaseEntry[];
+}
+
+const {
+	marker = '03 / Project Showcase',
+	japaneseLabel = 'じっせん',
+	title,
+	intro,
+	entries,
+} = Astro.props;
+
+const hasInteractive = entries.some(
+	(e) =>
+		e.type === 'composition-experiment' ||
+		((e.type === 'guided-demo' || e.type === 'interactive-demo') &&
+			e.steps &&
+			e.steps.length > 0)
+);
+
+const defaultGradient =
+	'linear-gradient(145deg, hsl(145, 10%, 24%) 0%, hsl(140, 8%, 14%) 60%, hsl(45, 12%, 28%) 100%)';
+---
+
+{entries.length > 0 && (
+	<section id='showcase' class='cs-showcase' aria-labelledby='showcase-title'>
+		<div class='vl-container' container-type='wide'>
+			<div class='section-marker'>
+				<span class='section-marker__label'>{marker}</span>
+			</div>
+
+			<div class='vl-composition'>
+				<header class='vl-grid cs-showcase__header' vl-cols='12'>
+					<div class='title-stack' vl-col-span='7'>
+						{japaneseLabel && <span class='title-stack__jp' lang='ja'>{japaneseLabel}</span>}
+						<h2 id='showcase-title' class='section-display'>{title}</h2>
+					</div>
+					{intro && (
+						<p
+							class='section-intro'
+							vl-offset='custom'
+							style='--vl-offset: 8;'
+							vl-col-span='4'>
+							{intro}
+						</p>
+					)}
+				</header>
+
+				<div class='cs-showcase__entries'>
+					{entries.map((entry, entryIndex) => (
+						<article class='cs-showcase__entry' data-showcase-type={entry.type}>
+							{(entry.type === 'guided-demo' || entry.type === 'interactive-demo') &&
+								entry.steps &&
+								entry.steps.length > 0 && (
+									<div
+										class='showcase-frame'
+										data-showcase-demo
+										data-entry-index={entryIndex}>
+										<div class='showcase-frame__chrome'>
+											<div class='showcase-frame__dots' aria-hidden='true'>
+												<span></span>
+												<span></span>
+												<span></span>
+											</div>
+											<span class='showcase-frame__label'>
+												{entry.demoLabel ?? entry.title}
+											</span>
+											<div class='showcase-frame__chrome-actions'>
+												<button
+													type='button'
+													class='showcase-ctrl'
+													data-demo-expand
+													aria-expanded='false'>
+													Expand
+												</button>
+											</div>
+										</div>
+
+										<div
+											class='showcase-frame__tabs'
+											role='tablist'
+											aria-label={`${entry.title} steps`}>
+											{entry.steps.map((step, i) => (
+												<button
+													type='button'
+													role='tab'
+													class={`showcase-tab ${i === 0 ? 'is-active' : ''}`}
+													id={`tab-${entryIndex}-${step.id}`}
+													aria-selected={i === 0 ? 'true' : 'false'}
+													aria-controls={`panel-${entryIndex}-${step.id}`}
+													data-demo-tab={i}>
+													{step.tab}
+												</button>
+											))}
+										</div>
+
+										<div class='showcase-frame__panels'>
+											{entry.steps.map((step, i) => (
+												<div
+													class={`showcase-panel ${i === 0 ? 'is-active' : ''}`}
+													role='tabpanel'
+													id={`panel-${entryIndex}-${step.id}`}
+													aria-labelledby={`tab-${entryIndex}-${step.id}`}
+													data-demo-panel={i}
+													hidden={i !== 0}>
+													<div class='vl-grid showcase-panel__grid' vl-cols='12'>
+														<div class='showcase-panel__code' vl-col-span='6'>
+															{step.codeLabel && (
+																<span class='showcase-code__label'>{step.codeLabel}</span>
+															)}
+															<div class='showcase-code__lines' aria-hidden='true'>
+																{(step.codeLines ?? []).map((line) => (
+																	<code class='showcase-code__line'>{line}</code>
+																))}
+															</div>
+														</div>
+
+														<div class='showcase-panel__prompt' vl-col-span='6'>
+															<span class='editorial-meta'>
+																{step.promptLabel ?? 'Guided Prompt'}
+															</span>
+															<p class='showcase-prompt__question'>{step.prompt}</p>
+															<label class='showcase-prompt__label' for={`input-${entryIndex}-${step.id}`}>
+																Your prediction (optional)
+															</label>
+															<textarea
+																id={`input-${entryIndex}-${step.id}`}
+																class='showcase-prompt__input'
+																rows='2'
+																placeholder='Write your hypothesis before checking the hint...'
+																data-demo-input></textarea>
+															<div class='showcase-prompt__actions'>
+																{step.hint && (
+																	<button
+																		type='button'
+																		class='showcase-btn'
+																		data-demo-hint-toggle
+																		aria-expanded='false'>
+																		Show Hint
+																	</button>
+																)}
+																{i < entry.steps!.length - 1 && (
+																	<button
+																		type='button'
+																		class='showcase-btn showcase-btn--solid'
+																		data-demo-next>
+																		Next Step →
+																	</button>
+																)}
+															</div>
+															{step.hint && (
+																<p class='showcase-prompt__hint' data-demo-hint hidden>
+																	<strong>Hint:</strong> {step.hint}
+																</p>
+															)}
+															{step.response && (
+																<p class='showcase-prompt__response' data-demo-response hidden>
+																	<strong>Illustrative Note:</strong> {step.response}
+																</p>
+															)}
+														</div>
+													</div>
+												</div>
+											))}
+										</div>
+
+										<div class='showcase-frame__footer'>
+											<span class='showcase-frame__status'>
+												{entry.isPlaceholder
+													? entry.placeholderNotice ??
+														'Illustrative demonstration placeholder — non-live preview'
+													: 'Interactive Preview'}
+											</span>
+											<button type='button' class='showcase-ctrl' data-demo-reset>
+												Reset ↺
+											</button>
+										</div>
+									</div>
+								)}
+
+							{entry.type === 'composition-experiment' && (
+								<div class='showcase-frame' data-composition-demo>
+									<div class='showcase-frame__chrome'>
+										<span class='showcase-frame__label'>
+											{entry.demoLabel ?? entry.title}
+										</span>
+										<span class='showcase-frame__status'>Interactive Preview</span>
+									</div>
+
+									<div
+										class='showcase-frame__tabs'
+										role='tablist'
+										aria-label={`${entry.title} layouts`}>
+										<button
+											type='button'
+											role='tab'
+											class='showcase-tab is-active'
+											aria-selected='true'
+											data-comp-mode='offset'>
+											Offset
+										</button>
+										<button
+											type='button'
+											role='tab'
+											class='showcase-tab'
+											aria-selected='false'
+											data-comp-mode='editorial'>
+											Editorial
+										</button>
+										<button
+											type='button'
+											role='tab'
+											class='showcase-tab'
+											aria-selected='false'
+											data-comp-mode='mosaic'>
+											Mosaic
+										</button>
+									</div>
+
+									<div class='comp-stage' data-comp-stage data-mode='offset'>
+										<div class='comp-guides' aria-hidden='true'>
+											{Array.from({ length: 12 }).map(() => (
+												<span></span>
+											))}
+										</div>
+										<div class='vl-grid comp-canvas' vl-cols='12'>
+											<div class='comp-block comp-block--headline'>
+												<span class='comp-line comp-line--lg'></span>
+												<span class='comp-line comp-line--md'></span>
+											</div>
+											<div class='comp-block comp-block--copy'>
+												<span class='comp-line'></span>
+												<span class='comp-line'></span>
+												<span class='comp-line comp-line--short'></span>
+											</div>
+											<div class='comp-block comp-block--media'></div>
+											<div class='comp-block comp-block--caption'>
+												<span class='comp-line comp-line--md'></span>
+												<span class='comp-line comp-line--short'></span>
+											</div>
+										</div>
+									</div>
+
+									<div class='showcase-frame__footer'>
+										<label class='comp-toggle'>
+											<input type='checkbox' data-comp-guides />
+											<span>Show grid guides</span>
+										</label>
+										<button type='button' class='showcase-ctrl' data-comp-reset>
+											Reset ↺
+										</button>
+									</div>
+								</div>
+							)}
+
+							{entry.type === 'static' && entry.plate && (
+								<figure class='cs-figure'>
+									<div
+										class='cs-plate'
+										vl-ratio={entry.plate.ratio ?? 'golden'}
+										style={`background: ${entry.plate.gradient ?? defaultGradient};`}>
+										{entry.plate.src && (
+											<img
+												src={entry.plate.src}
+												alt={entry.plate.alt ?? ''}
+												loading='lazy'
+												decoding='async'
+											/>
+										)}
+									</div>
+									{entry.plate.caption && (
+										<figcaption class='cs-figure__caption'>{entry.plate.caption}</figcaption>
+									)}
+								</figure>
+							)}
+
+							{entry.type === 'video' && entry.videoSrc && (
+								<figure class='cs-figure'>
+									<div class='cs-plate' vl-ratio='16/9'>
+										<video
+											src={entry.videoSrc}
+											poster={entry.videoPoster}
+											controls
+											preload='metadata'>
+										</video>
+									</div>
+									{entry.caption && (
+										<figcaption class='cs-figure__caption'>{entry.caption}</figcaption>
+									)}
+								</figure>
+							)}
+
+							{entry.type === 'comparison' && entry.before && entry.after && (
+								<div class='vl-grid cs-comparison' vl-cols='12'>
+									<figure class='cs-figure' vl-col-span='6'>
+										<span class='editorial-meta'>Before</span>
+										<div
+											class='cs-plate'
+											vl-ratio={entry.before.ratio ?? '4/3'}
+											style={`background: ${entry.before.gradient ?? 'linear-gradient(145deg, hsl(40, 12%, 82%) 0%, hsl(35, 8%, 72%) 100%)'};`}>
+											{entry.before.src && (
+												<img
+													src={entry.before.src}
+													alt={entry.before.alt ?? 'Before state'}
+													loading='lazy'
+													decoding='async'
+												/>
+											)}
+										</div>
+										{entry.before.caption && (
+											<figcaption class='cs-figure__caption'>{entry.before.caption}</figcaption>
+										)}
+									</figure>
+									<figure class='cs-figure' vl-col-span='6'>
+										<span class='editorial-meta'>After</span>
+										<div
+											class='cs-plate'
+											vl-ratio={entry.after.ratio ?? '4/3'}
+											style={`background: ${entry.after.gradient ?? 'linear-gradient(145deg, hsl(145, 10%, 66%) 0%, hsl(145, 8%, 48%) 100%)'};`}>
+											{entry.after.src && (
+												<img
+													src={entry.after.src}
+													alt={entry.after.alt ?? 'After state'}
+													loading='lazy'
+													decoding='async'
+												/>
+											)}
+										</div>
+										{entry.after.caption && (
+											<figcaption class='cs-figure__caption'>{entry.after.caption}</figcaption>
+										)}
+									</figure>
+								</div>
+							)}
+
+							{entry.type === 'responsive-preview' && entry.gallery && entry.gallery.length > 0 && (
+								<div class='vl-grid cs-gallery-strip' vl-cols='12'>
+									{entry.gallery.map((item, idx) => (
+										<figure class='cs-figure' vl-col-span={idx === 0 ? '8' : '4'}>
+											<div
+												class='cs-plate'
+												vl-ratio={item.ratio ?? (idx === 0 ? '16/9' : '3/4')}
+												style={`background: ${item.gradient ?? defaultGradient};`}>
+												{item.src && (
+													<img
+														src={item.src}
+														alt={item.alt ?? ''}
+														loading='lazy'
+														decoding='async'
+													/>
+												)}
+											</div>
+											{item.caption && (
+												<figcaption class='cs-figure__caption'>{item.caption}</figcaption>
+											)}
+										</figure>
+									))}
+								</div>
+							)}
+
+							<div class='vl-grid cs-showcase__meta' vl-cols='12'>
+								<div class='cs-showcase__meta-text' vl-col-span='7'>
+									<h3>{entry.title}</h3>
+									{entry.description && <p class='section-intro'>{entry.description}</p>}
+									{entry.caption && entry.type !== 'video' && (
+										<p class='cs-figure__caption'>{entry.caption}</p>
+									)}
+								</div>
+								{entry.externalUrl && (
+									<div
+										class='cs-showcase__meta-action'
+										vl-offset='custom'
+										style='--vl-offset: 8;'
+										vl-col-span='4'>
+										<Button
+											content={entry.externalLabel ?? 'Open Full Demo'}
+											href={entry.externalUrl}
+										/>
+									</div>
+								)}
+							</div>
+						</article>
+					))}
+				</div>
+			</div>
+		</div>
+
+		{hasInteractive && (
+			<script>
+				document.querySelectorAll('[data-showcase-demo]').forEach((root) => {
+					const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-demo-tab]'));
+					const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-demo-panel]'));
+					const expandBtn = root.querySelector<HTMLButtonElement>('[data-demo-expand]');
+					const resetBtn = root.querySelector<HTMLButtonElement>('[data-demo-reset]');
+
+					function selectStep(nextIndex: number) {
+						tabs.forEach((tab, idx) => {
+							const active = idx === nextIndex;
+							tab.classList.toggle('is-active', active);
+							tab.setAttribute('aria-selected', String(active));
+							tab.tabIndex = active ? 0 : -1;
+						});
+						panels.forEach((panel, idx) => {
+							const active = idx === nextIndex;
+							panel.classList.toggle('is-active', active);
+							panel.hidden = !active;
+						});
+					}
+
+					tabs.forEach((tab, idx) => {
+						tab.addEventListener('click', () => selectStep(idx));
+						tab.addEventListener('keydown', (e) => {
+							if (e.key === 'ArrowRight') {
+								e.preventDefault();
+								const next = (idx + 1) % tabs.length;
+								selectStep(next);
+								tabs[next].focus();
+							} else if (e.key === 'ArrowLeft') {
+								e.preventDefault();
+								const prev = (idx - 1 + tabs.length) % tabs.length;
+								selectStep(prev);
+								tabs[prev].focus();
+							}
+						});
+					});
+
+					root.querySelectorAll<HTMLButtonElement>('[data-demo-hint-toggle]').forEach((btn) => {
+						btn.addEventListener('click', () => {
+							const panel = btn.closest('[data-demo-panel]');
+							if (!panel) return;
+							const hint = panel.querySelector<HTMLElement>('[data-demo-hint]');
+							const response = panel.querySelector<HTMLElement>('[data-demo-response]');
+							const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+							const next = !isExpanded;
+							btn.setAttribute('aria-expanded', String(next));
+							btn.textContent = next ? 'Hide Hint' : 'Show Hint';
+							if (hint) hint.hidden = !next;
+							if (response) response.hidden = !next;
+						});
+					});
+
+					root.querySelectorAll<HTMLButtonElement>('[data-demo-next]').forEach((btn) => {
+						btn.addEventListener('click', () => {
+							const panel = btn.closest<HTMLElement>('[data-demo-panel]');
+							if (!panel) return;
+							const currentIdx = Number(panel.dataset.demoPanel ?? 0);
+							if (currentIdx < panels.length - 1) selectStep(currentIdx + 1);
+						});
+					});
+
+					expandBtn?.addEventListener('click', () => {
+						const expanded = root.classList.toggle('is-expanded');
+						expandBtn.setAttribute('aria-expanded', String(expanded));
+						expandBtn.textContent = expanded ? 'Collapse' : 'Expand';
+					});
+
+					resetBtn?.addEventListener('click', () => {
+						selectStep(0);
+						root.classList.remove('is-expanded');
+						if (expandBtn) {
+							expandBtn.setAttribute('aria-expanded', 'false');
+							expandBtn.textContent = 'Expand';
+						}
+						root.querySelectorAll<HTMLTextAreaElement>('[data-demo-input]').forEach((el) => {
+							el.value = '';
+						});
+						root.querySelectorAll<HTMLButtonElement>('[data-demo-hint-toggle]').forEach((btn) => {
+							btn.setAttribute('aria-expanded', 'false');
+							btn.textContent = 'Show Hint';
+						});
+						root.querySelectorAll<HTMLElement>('[data-demo-hint], [data-demo-response]').forEach((el) => {
+							el.hidden = true;
+						});
+					});
+				});
+
+				document.querySelectorAll('[data-composition-demo]').forEach((root) => {
+					const stage = root.querySelector<HTMLElement>('[data-comp-stage]');
+					const modeButtons = Array.from(
+						root.querySelectorAll<HTMLButtonElement>('[data-comp-mode]')
+					);
+					const guidesToggle = root.querySelector<HTMLInputElement>('[data-comp-guides]');
+					const resetBtn = root.querySelector<HTMLButtonElement>('[data-comp-reset]');
+
+					function setMode(mode: string) {
+						if (stage) stage.dataset.mode = mode;
+						modeButtons.forEach((btn) => {
+							const active = btn.dataset.compMode === mode;
+							btn.classList.toggle('is-active', active);
+							btn.setAttribute('aria-selected', String(active));
+						});
+					}
+
+					modeButtons.forEach((btn, idx) => {
+						btn.addEventListener('click', () => {
+							if (btn.dataset.compMode) setMode(btn.dataset.compMode);
+						});
+						btn.addEventListener('keydown', (e) => {
+							if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+								e.preventDefault();
+								const nextIdx =
+									e.key === 'ArrowRight'
+										? (idx + 1) % modeButtons.length
+										: (idx - 1 + modeButtons.length) % modeButtons.length;
+								const nextBtn = modeButtons[nextIdx];
+								if (nextBtn.dataset.compMode) setMode(nextBtn.dataset.compMode);
+								nextBtn.focus();
+							}
+						});
+					});
+
+					guidesToggle?.addEventListener('change', () => {
+						stage?.classList.toggle('show-guides', guidesToggle.checked);
+					});
+
+					resetBtn?.addEventListener('click', () => {
+						setMode('offset');
+						if (guidesToggle) guidesToggle.checked = false;
+						stage?.classList.remove('show-guides');
+					});
+				});
+			</script>
+		)}
+	</section>
+)}

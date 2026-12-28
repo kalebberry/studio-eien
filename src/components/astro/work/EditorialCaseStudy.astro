@@ -1,0 +1,374 @@
+---
+import Button from '../button.astro';
+import StartYourStory from '../StartYourStory.astro';
+import CaseStudyShowcase from './CaseStudyShowcase.astro';
+import ContinueExploring from './ContinueExploring.astro';
+import type { RelatedProject } from './ContinueExploring.astro';
+
+export interface Props {
+	data: any;
+	relatedProjects: RelatedProject[];
+}
+
+const { data, relatedProjects } = Astro.props;
+
+const defaultHeroGradient =
+	'linear-gradient(135deg, hsl(145, 10%, 24%) 0%, hsl(140, 8%, 14%) 60%, hsl(45, 14%, 30%) 100%)';
+
+const metadataItems = (
+	data.metadata && data.metadata.length > 0
+		? data.metadata
+		: [
+				{ label: 'Project Type', value: data.projectType ?? data.client },
+				{ label: 'Disciplines', value: (data.roles ?? []).join(', ') },
+				{ label: 'Status', value: data.status ?? '' },
+				{ label: 'Year', value: data.year },
+			]
+).filter((item: { label: string; value: string }) => item.value && item.value.trim().length > 0);
+
+const hasReflections =
+	data.reflections &&
+	(data.reflections.paragraphs?.length > 0 ||
+		data.reflections.outcomes?.length > 0 ||
+		data.reflections.limitations?.length > 0 ||
+		data.reflections.futureDirections?.length > 0);
+
+const fallbackGradient =
+	'linear-gradient(145deg, hsl(40, 14%, 72%) 0%, hsl(32, 10%, 48%) 100%)';
+---
+
+<div class='editorial-case-study'>
+	<!-- 00. PROJECT INTRODUCTION -->
+	<section class='hero cs-intro' aria-labelledby='cs-title'>
+		<div class='vl-container' container-type='wide'>
+			<nav class='cs-back' aria-label='Breadcrumb'>
+				<a href='/work' class='cs-back__link'>
+					<span aria-hidden='true'>←</span>
+					<span>All Work</span>
+				</a>
+			</nav>
+
+			<header class='cs-intro__header'>
+				<div class='title-stack'>
+					{data.japaneseTitle && (
+						<span class='title-stack__jp text-accent' lang='ja'>{data.japaneseTitle}</span>
+					)}
+					<h1 id='cs-title'>{data.title}</h1>
+				</div>
+
+				<p class='cs-intro__category'>{data.category ?? data.subtitle}</p>
+				<p class='cs-intro__statement'>{data.statement ?? data.tagline}</p>
+				{data.summary && <p class='cs-intro__summary'>{data.summary}</p>}
+
+				{(data.liveUrl || data.githubUrl) && (
+					<div class='cs-intro__links'>
+						{data.liveUrl && (
+							<Button content={data.liveLabel ?? 'Visit Project'} href={data.liveUrl} />
+						)}
+						{data.githubUrl && (
+							<Button content={data.githubLabel ?? 'View GitHub'} href={data.githubUrl} />
+						)}
+					</div>
+				)}
+			</header>
+
+			<figure class='cs-hero-plate'>
+				<div
+					class='cs-plate'
+					vl-ratio='golden'
+					style={`background: ${data.heroGradient ?? defaultHeroGradient};`}>
+				</div>
+				{data.heroCaption && (
+					<figcaption class='cs-figure__caption'>{data.heroCaption}</figcaption>
+				)}
+			</figure>
+		</div>
+	</section>
+
+	<!-- PROJECT METADATA STRIP -->
+	{metadataItems.length > 0 && (
+		<section class='cs-meta' aria-label='Project metadata'>
+			<div class='vl-container' container-type='wide'>
+				<dl class='cs-meta__grid'>
+					{metadataItems.map((item: { label: string; value: string }) => (
+						<div class='cs-meta__item'>
+							<dt class='editorial-meta'>{item.label}</dt>
+							<dd class='cs-meta__value'>{item.value}</dd>
+						</div>
+					))}
+				</dl>
+			</div>
+		</section>
+	)}
+
+	<!-- 01. PROJECT OVERVIEW -->
+	{data.overview && (
+		<section id='overview' class='cs-overview' aria-labelledby='overview-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>{data.overview.marker ?? '01 / Project Overview'}</span>
+				</div>
+
+				<div class='vl-composition'>
+					<div class='vl-grid cs-overview__grid' vl-cols='12'>
+						<div class='title-stack' vl-col-span='6'>
+							{data.overview.japaneseLabel && (
+								<span class='title-stack__jp' lang='ja'>{data.overview.japaneseLabel}</span>
+							)}
+							<h2 id='overview-title' class='section-display'>{data.overview.title}</h2>
+						</div>
+
+						<div class='cs-overview__narrative' vl-col-span='6'>
+							{data.overview.paragraphs.map((para: string) => (
+								<p class='section-intro'>{para}</p>
+							))}
+						</div>
+					</div>
+				</div>
+
+				{data.overview.pullQuote && (
+					<figure class='cs-pullquote'>
+						<blockquote>
+							<p>“{data.overview.pullQuote}”</p>
+						</blockquote>
+						{data.overview.quoteAttribution && (
+							<figcaption class='editorial-meta'>{data.overview.quoteAttribution}</figcaption>
+						)}
+					</figure>
+				)}
+			</div>
+		</section>
+	)}
+
+	<!-- 02. DESIGN & DEVELOPMENT -->
+	{data.designDevelopment && (
+		<section id='design-dev' class='cs-design' aria-labelledby='design-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>
+						{data.designDevelopment.marker ?? '02 / Design & Development'}
+					</span>
+				</div>
+
+				<div class='vl-composition'>
+					<header class='cs-design__header'>
+						<div class='title-stack'>
+							{data.designDevelopment.japaneseLabel && (
+								<span class='title-stack__jp' lang='ja'>
+									{data.designDevelopment.japaneseLabel}
+								</span>
+							)}
+							<h2 id='design-title' class='section-display'>{data.designDevelopment.title}</h2>
+						</div>
+					</header>
+
+					<div class='cs-design__blocks'>
+						{data.designDevelopment.blocks.map((block: any) => (
+							<>
+								{block.layout === 'dominant-pair' && (
+									<div class='cs-block-dominant'>
+										<div class='vl-grid cs-block-dominant__grid' vl-cols='12'>
+											<div
+												class='cs-plate cs-block-dominant__main'
+												vl-col-span='7'
+												vl-ratio={block.dominant.ratio ?? '4/3'}
+												style={`background: ${block.dominant.gradient ?? 'linear-gradient(145deg, hsl(145, 8%, 68%) 0%, hsl(145, 8%, 48%) 100%)'};`}>
+												{block.dominant.src && (
+													<img
+														src={block.dominant.src}
+														alt={block.dominant.alt ?? ''}
+														loading='lazy'
+														decoding='async'
+													/>
+												)}
+											</div>
+
+											<div class='cs-block-dominant__stack' vl-col-span='5'>
+												{block.supporting.map((sup: any) => (
+													<div
+														class='cs-plate'
+														vl-ratio={sup.ratio ?? '16/9'}
+														style={`background: ${sup.gradient ?? fallbackGradient};`}>
+														{sup.src && (
+															<img
+																src={sup.src}
+																alt={sup.alt ?? ''}
+																loading='lazy'
+																decoding='async'
+															/>
+														)}
+													</div>
+												))}
+											</div>
+										</div>
+										{block.caption && (
+											<p class='cs-figure__caption'>{block.caption}</p>
+										)}
+									</div>
+								)}
+
+								{block.layout === 'full-plate' && (
+									<figure class='cs-figure'>
+										<div
+											class='cs-plate'
+											vl-ratio={block.plate.ratio ?? 'golden'}
+											style={`background: ${block.plate.gradient ?? fallbackGradient};`}>
+											{block.plate.src && (
+												<img
+													src={block.plate.src}
+													alt={block.plate.alt ?? ''}
+													loading='lazy'
+													decoding='async'
+												/>
+											)}
+										</div>
+										{block.plate.caption && (
+											<figcaption class='cs-figure__caption'>{block.plate.caption}</figcaption>
+										)}
+									</figure>
+								)}
+
+								{block.layout === 'offset-media' && (
+									<div
+										class={`vl-grid cs-block-offset ${block.mediaPosition === 'left' ? 'cs-block-offset--left' : ''}`}
+										vl-cols='12'>
+										{block.mediaPosition === 'left' && (
+											<figure class='cs-figure' vl-col-span='6'>
+												<div
+													class='cs-plate'
+													vl-ratio={block.plate.ratio ?? '4/3'}
+													style={`background: ${block.plate.gradient ?? fallbackGradient};`}>
+												</div>
+												{block.plate.caption && (
+													<figcaption class='cs-figure__caption'>{block.plate.caption}</figcaption>
+												)}
+											</figure>
+										)}
+										<div
+											class='cs-block-offset__copy'
+											vl-col-span='5'
+											vl-offset={block.mediaPosition === 'left' ? 'custom' : undefined}
+											style={block.mediaPosition === 'left' ? '--vl-offset: 7;' : undefined}>
+											{block.heading && <h3>{block.heading}</h3>}
+											<p class='section-intro'>{block.text}</p>
+										</div>
+										{block.mediaPosition !== 'left' && (
+											<figure
+												class='cs-figure'
+												vl-offset='custom'
+												style='--vl-offset: 6;'
+												vl-col-span='6'>
+												<div
+													class='cs-plate'
+													vl-ratio={block.plate.ratio ?? '4/3'}
+													style={`background: ${block.plate.gradient ?? fallbackGradient};`}>
+												</div>
+												{block.plate.caption && (
+													<figcaption class='cs-figure__caption'>{block.plate.caption}</figcaption>
+												)}
+											</figure>
+										)}
+									</div>
+								)}
+
+								{block.layout === 'text' && (
+									<div class='cs-block-text'>
+										{block.heading && <h3>{block.heading}</h3>}
+										{block.paragraphs.map((p: string) => (
+											<p class='section-intro'>{p}</p>
+										))}
+									</div>
+								)}
+							</>
+						))}
+					</div>
+
+					{data.designDevelopment.highlights && data.designDevelopment.highlights.length > 0 && (
+						<div class='vl-grid cs-highlights-row' vl-cols='12'>
+							{data.designDevelopment.highlights.map((item: { title: string; description: string }) => (
+								<div class='cs-highlights-row__item' vl-col-span='6'>
+									<h3>{item.title}</h3>
+									<p class='section-intro'>{item.description}</p>
+								</div>
+							))}
+						</div>
+					)}
+				</div>
+			</div>
+		</section>
+	)}
+
+	<!-- 03. PROJECT SHOWCASE -->
+	{data.showcase && (
+		<CaseStudyShowcase
+			marker={data.showcase.marker}
+			japaneseLabel={data.showcase.japaneseLabel}
+			title={data.showcase.title}
+			intro={data.showcase.intro}
+			entries={data.showcase.entries}
+		/>
+	)}
+
+	<!-- OPTIONAL REFLECTIONS -->
+	{hasReflections && (
+		<section id='reflections' class='cs-reflections' aria-labelledby='reflections-title'>
+			<div class='vl-container' container-type='wide'>
+				<div class='section-marker'>
+					<span class='section-marker__label'>{data.reflections.marker ?? 'Reflections'}</span>
+				</div>
+
+				<div class='vl-composition'>
+					<div class='vl-grid cs-reflections__grid' vl-cols='12'>
+						<div class='title-stack' vl-col-span='5'>
+							{data.reflections.japaneseLabel && (
+								<span class='title-stack__jp' lang='ja'>{data.reflections.japaneseLabel}</span>
+							)}
+							<h2 id='reflections-title' class='section-display'>{data.reflections.title}</h2>
+						</div>
+						<div class='cs-reflections__body' vl-offset='custom' style='--vl-offset: 6;' vl-col-span='6'>
+							{data.reflections.paragraphs?.map((p: string) => (
+								<p class='section-intro'>{p}</p>
+							))}
+							{data.reflections.outcomes?.length > 0 && (
+								<div class='cs-reflections__list'>
+									<span class='editorial-meta'>Outcomes &amp; Takeaways</span>
+									<ul>
+										{data.reflections.outcomes.map((item: string) => (
+											<li>{item}</li>
+										))}
+									</ul>
+								</div>
+							)}
+							{data.reflections.futureDirections?.length > 0 && (
+								<div class='cs-reflections__list'>
+									<span class='editorial-meta'>Next Directions</span>
+									<ul>
+										{data.reflections.futureDirections.map((item: string) => (
+											<li>{item}</li>
+										))}
+									</ul>
+								</div>
+							)}
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	)}
+
+	<!-- 04. CONTINUE EXPLORING -->
+	<ContinueExploring items={relatedProjects} />
+
+	<!-- SHARED START YOUR STORY -->
+	<StartYourStory
+		markerLabel='The Next Chapter'
+		japaneseLabel='ものがたり'
+		heading='Start Your'
+		headingLineTwo='Story.'
+		description={
+			data.closingCopy ?? "Have a similar idea in mind? Let's explore what's possible."
+		}
+		buttonText="Let's Work Together"
+		buttonHref='/contact'
+	/>
+</div>
