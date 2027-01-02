@@ -1,0 +1,459 @@
+---
+import { getCollection } from 'astro:content';
+import Button from '@/components/astro/button.astro';
+
+const entries = (await getCollection('work'))
+	.filter((entry) => entry.data.published !== false && entry.data.collection === 'featured')
+	.sort((a, b) => a.data.order - b.data.order);
+
+const fallbackGradients = [
+	'linear-gradient(135deg, hsl(145, 10%, 24%) 0%, hsl(140, 8%, 14%) 60%, hsl(45, 14%, 30%) 100%)',
+	'linear-gradient(135deg, hsl(32, 16%, 34%) 0%, hsl(24, 10%, 16%) 55%, hsl(210, 8%, 26%) 100%)',
+	'linear-gradient(135deg, hsl(210, 8%, 36%) 0%, hsl(215, 10%, 18%) 100%)',
+];
+
+const projects = entries.map((entry, idx) => ({
+	id: entry.id,
+	index: String(idx + 1).padStart(2, '0'),
+	title: entry.data.title,
+	japaneseTitle: entry.data.japaneseTitle,
+	role: entry.data.subtitle,
+	description: entry.data.tagline || entry.data.summary || '',
+	heroImage: entry.data.heroImage,
+	heroImageAlt: entry.data.heroImageAlt || entry.data.title,
+	gradient: entry.data.heroGradient ?? fallbackGradients[idx % fallbackGradients.length],
+	href: `/work/${entry.id}`,
+}));
+---
+
+<section id='featured' class='selected-work' aria-labelledby='work-heading'>
+	<div class='vl-container' container-type='wide'>
+		<div class='section-marker'>
+			<span class='section-marker__label'>01 / Selected Work</span>
+		</div>
+
+		<div class='selected-work__split'>
+			<header class='selected-work__intro'>
+				<div class='selected-work__intro-body'>
+					<div class='title-stack'>
+						<span class='title-stack__jp' lang='ja'>さくひん</span>
+						<h2 id='work-heading' class='selected-work__title'>
+							Selected<br />Work
+						</h2>
+					</div>
+					<p class='selected-work__copy'>
+						Systems, interfaces, and independent explorations crafted with restraint. Select a
+						project to expand its preview.
+					</p>
+					<Button content='Explore All Work' href='/work' />
+				</div>
+			</header>
+
+			<div class='selected-work__panels' data-work-accordion>
+				{projects.map((project, idx) => {
+					const isActive = idx === 0;
+					const detailsId = `work-panel-details-${project.id}`;
+					return (
+						<article
+							class='work-panel'
+							data-work-panel
+							data-active={isActive ? 'true' : 'false'}
+							style={`--panel-gradient: ${project.gradient};`}>
+							<div class='work-panel__media' aria-hidden='true'>
+								{project.heroImage && (
+									<img
+										src={project.heroImage}
+										alt=''
+										loading='lazy'
+										decoding='async'
+										class='work-panel__img'
+									/>
+								)}
+								<div class='work-panel__scrim' />
+							</div>
+
+							<button
+								type='button'
+								class='work-panel__toggle'
+								data-work-toggle
+								aria-expanded={isActive ? 'true' : 'false'}
+								aria-controls={detailsId}
+								aria-label={`${isActive ? 'Showing' : 'Expand'} ${project.title} project preview`}
+							/>
+
+							<div class='work-panel__content'>
+								<div class='work-panel__head'>
+									<span class='work-panel__index'>{project.index}</span>
+									<h3 class='work-panel__title'>{project.title}</h3>
+									<p class='work-panel__role'>{project.role}</p>
+								</div>
+
+								<div
+									id={detailsId}
+									class='work-panel__details'
+									data-work-details
+									inert={!isActive ? true : undefined}>
+									{project.description && (
+										<p class='work-panel__desc'>{project.description}</p>
+									)}
+									<Button content='View Case Study' href={project.href} theme='light' />
+								</div>
+							</div>
+						</article>
+					);
+				})}
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	function initWorkAccordion() {
+		const accordions = document.querySelectorAll<HTMLElement>('[data-work-accordion]');
+
+		accordions.forEach((accordion) => {
+			if (accordion.dataset.bound === 'true') return;
+			accordion.dataset.bound = 'true';
+
+			const panels = Array.from(accordion.querySelectorAll<HTMLElement>('[data-work-panel]'));
+
+			const STACK_BREAKPOINT_PX = 608; // 38rem
+
+			const syncInert = () => {
+				const stacked = accordion.getBoundingClientRect().width <= STACK_BREAKPOINT_PX;
+				panels.forEach((panel) => {
+					const active = panel.dataset.active === 'true';
+					const details = panel.querySelector<HTMLElement>('[data-work-details]');
+					if (!details) return;
+					if (stacked || active) {
+						details.removeAttribute('inert');
+					} else {
+						details.setAttribute('inert', '');
+					}
+				});
+			};
+
+			const setActive = (target: HTMLElement) => {
+				panels.forEach((panel) => {
+					const active = panel === target;
+					panel.dataset.active = String(active);
+
+					const toggle = panel.querySelector<HTMLButtonElement>('[data-work-toggle]');
+					const title = panel.querySelector('.work-panel__title')?.textContent?.trim() ?? 'project';
+
+					if (toggle) {
+						toggle.setAttribute('aria-expanded', String(active));
+						toggle.setAttribute(
+							'aria-label',
+							`${active ? 'Showing' : 'Expand'} ${title} project preview`
+						);
+					}
+				});
+				syncInert();
+			};
+
+			panels.forEach((panel) => {
+				const toggle = panel.querySelector<HTMLButtonElement>('[data-work-toggle]');
+				toggle?.addEventListener('click', () => {
+					if (panel.dataset.active === 'true') return;
+					setActive(panel);
+				});
+			});
+
+			if ('ResizeObserver' in window) {
+				new ResizeObserver(syncInert).observe(accordion);
+			}
+			syncInert();
+		});
+	}
+
+	initWorkAccordion();
+	document.addEventListener('astro:page-load', initWorkAccordion);
+</script>
+
+<style>
+	.selected-work {
+		padding-block: var(--section-space);
+	}
+
+	.selected-work__split {
+		display: grid;
+		grid-template-columns: minmax(18rem, 28rem) minmax(0, 1fr);
+		gap: clamp(1.75rem, 3.2vw, 3rem);
+		align-items: stretch;
+	}
+
+	.selected-work__intro {
+		position: relative;
+		display: flex;
+		align-items: center;
+		padding-block: clamp(1rem, 2vw, 2rem);
+	}
+
+	.selected-work__intro-body {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.85rem;
+	}
+
+	.selected-work__intro-body .title-stack {
+		inline-size: fit-content;
+	}
+
+	.selected-work__title {
+		margin: 0;
+		font-size: clamp(2.75rem, 5.2vw, 5.25rem);
+		line-height: 0.9;
+		letter-spacing: -0.035em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.selected-work__copy {
+		margin: 0.9rem 0 0;
+		max-inline-size: 34ch;
+		font-size: var(--fs-step-0);
+		line-height: 1.65;
+		color: var(--muted);
+	}
+
+	.selected-work__intro-body :global(.btn-wrapper) {
+		margin-top: 1.25rem;
+	}
+
+	/* Expanding cards track */
+	.selected-work__panels {
+		display: flex;
+		gap: 0.35rem;
+		min-block-size: clamp(24rem, 42vw, 34rem);
+	}
+
+	.work-panel {
+		position: relative;
+		display: flex;
+		align-items: flex-end;
+		flex: 1 1 0;
+		min-inline-size: 0;
+		overflow: hidden;
+		border-radius: 0.25rem;
+		background: var(--panel-gradient);
+		color: #fff;
+		isolation: isolate;
+	}
+
+	.work-panel[data-active='true'] {
+		flex: 2.35 1 0;
+	}
+
+	.work-panel__media {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		overflow: hidden;
+	}
+
+	.work-panel__img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		display: block;
+		transform: scale(1.04);
+	}
+
+	.work-panel[data-active='true'] .work-panel__img {
+		transform: scale(1);
+	}
+
+	.work-panel__scrim {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			to top,
+			rgba(10, 10, 10, 0.88) 0%,
+			rgba(10, 10, 10, 0.35) 45%,
+			rgba(10, 10, 10, 0.12) 100%
+		);
+	}
+
+	.work-panel[data-active='false'] .work-panel__scrim {
+		background: linear-gradient(
+			to top,
+			rgba(10, 10, 10, 0.9) 0%,
+			rgba(10, 10, 10, 0.45) 55%,
+			rgba(10, 10, 10, 0.32) 100%
+		);
+	}
+
+	/* Interactive overlay button for collapsed cards */
+	.work-panel__toggle {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.work-panel[data-active='true'] .work-panel__toggle {
+		pointer-events: none;
+		cursor: default;
+	}
+
+	/* Inset focus ring so overflow: hidden never clips it */
+	.work-panel__toggle:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: -4px;
+	}
+
+	.work-panel[data-active='false']:hover .work-panel__scrim {
+		background: linear-gradient(
+			to top,
+			rgba(10, 10, 10, 0.84) 0%,
+			rgba(10, 10, 10, 0.32) 55%,
+			rgba(10, 10, 10, 0.18) 100%
+		);
+	}
+
+	.work-panel__content {
+		position: relative;
+		z-index: 2;
+		width: 100%;
+		padding: clamp(1.25rem, 2.6vw, 2.25rem);
+		display: flex;
+		flex-direction: column;
+		gap: 1.1rem;
+		pointer-events: none;
+	}
+
+	.work-panel__head {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+
+	.work-panel__index {
+		font-size: var(--fs-step-000);
+		letter-spacing: 0.14em;
+		font-variant-numeric: tabular-nums;
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	.work-panel__title {
+		margin: 0;
+		font-size: clamp(1.35rem, 2.2vw, 2.1rem);
+		line-height: 1.05;
+		letter-spacing: 0.01em;
+		text-transform: uppercase;
+		color: #fff;
+	}
+
+	.work-panel__role {
+		margin: 0;
+		font-size: var(--fs-step-000);
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.78);
+	}
+
+	.work-panel__details {
+		display: grid;
+		gap: 1.25rem;
+		max-inline-size: 38ch;
+		opacity: 0;
+		max-block-size: 0;
+		overflow: hidden;
+		transform: translateY(8px);
+		pointer-events: none;
+	}
+
+	.work-panel[data-active='true'] .work-panel__details {
+		opacity: 1;
+		max-block-size: 12rem;
+		transform: translateY(0);
+		pointer-events: auto;
+	}
+
+	.work-panel__desc {
+		margin: 0;
+		font-size: var(--fs-step-00);
+		line-height: 1.55;
+		color: rgba(255, 255, 255, 0.88);
+	}
+
+	.work-panel__details :global(.btn-wrapper) {
+		margin-top: 0;
+	}
+
+	.work-panel__details :global(.btn:focus-visible) {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.work-panel {
+			transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+
+		.work-panel__img {
+			transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+
+		.work-panel__scrim {
+			transition: background 0.35s ease;
+		}
+
+		.work-panel__details {
+			transition:
+				opacity 0.32s ease 0.12s,
+				transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+				max-block-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+	}
+
+	/* Responsive stacking */
+	@container (max-width: 56rem) {
+		.selected-work__split {
+			grid-template-columns: 1fr;
+		}
+
+		.selected-work__intro {
+			padding-block: 0;
+		}
+
+		.selected-work__panels {
+			min-block-size: clamp(22rem, 56vw, 28rem);
+		}
+	}
+
+	@container (max-width: 38rem) {
+		.selected-work__panels {
+			flex-direction: column;
+			min-block-size: auto;
+			gap: 0.75rem;
+		}
+
+		.work-panel,
+		.work-panel[data-active='true'] {
+			flex: none;
+			min-block-size: 16rem;
+		}
+
+		.work-panel__toggle {
+			display: none;
+		}
+
+		.work-panel__details,
+		.work-panel[data-active='true'] .work-panel__details {
+			opacity: 1;
+			max-block-size: none;
+			transform: none;
+			pointer-events: auto;
+		}
+	}
+</style>

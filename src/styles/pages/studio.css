@@ -58,8 +58,8 @@
 	.editorial-studio .section-intro {
 		margin: 0;
 		max-inline-size: 42ch;
-		font-size: var(--fs-step-1);
-		line-height: 1.62;
+		font-size: var(--fs-step-0);
+		line-height: 1.65;
 		color: var(--muted);
 	}
 
@@ -79,15 +79,30 @@
 	}
 
 	.studio-plate--hero {
-		background: linear-gradient(140deg, hsl(145, 8%, 54%) 0%, hsl(145, 10%, 28%) 100%);
+		background:
+			linear-gradient(140deg, rgba(20, 24, 20, 0.12) 0%, rgba(16, 18, 16, 0.28) 100%),
+			url('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/%E4%B8%8A%E8%89%B2%E8%A6%8B%E7%86%8A%E9%87%8E%E5%BA%A7%E7%A5%9E%E7%A4%BE_%2835365063191%29.jpg/1280px-%E4%B8%8A%E8%89%B2%E8%A6%8B%E7%86%8A%E9%87%8E%E5%BA%A7%E7%A5%9E%E7%A4%BE_%2835365063191%29.jpg')
+				center / cover no-repeat,
+			hsl(145, 10%, 24%);
+		filter: saturate(0.86) contrast(1.02);
 	}
 
 	.studio-plate--philosophy {
-		background: linear-gradient(155deg, hsl(40, 14%, 72%) 0%, hsl(32, 10%, 48%) 100%);
+		background:
+			linear-gradient(155deg, rgba(22, 22, 18, 0.12) 0%, rgba(16, 18, 16, 0.26) 100%),
+			url('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Daimonzaka25_2048.jpg/1280px-Daimonzaka25_2048.jpg')
+				center / cover no-repeat,
+			hsl(40, 12%, 28%);
+		filter: saturate(0.86) contrast(1.02);
 	}
 
 	.studio-plate--exploring {
-		background: linear-gradient(145deg, hsl(145, 10%, 26%) 0%, hsl(140, 8%, 14%) 100%);
+		background:
+			linear-gradient(145deg, rgba(20, 24, 20, 0.12) 0%, rgba(16, 18, 16, 0.28) 100%),
+			url('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Stone_lanterns_in_Kasuga-taisha-1.jpg/1280px-Stone_lanterns_in_Kasuga-taisha-1.jpg')
+				center / cover no-repeat,
+			hsl(145, 10%, 24%);
+		filter: saturate(0.86) contrast(1.02);
 	}
 
 	.studio-figure__caption {
@@ -130,8 +145,8 @@
 	.studio-hero__subtitle {
 		margin: 0;
 		max-inline-size: 46ch;
-		font-size: var(--fs-step-1);
-		line-height: 1.62;
+		font-size: var(--fs-step-0);
+		line-height: 1.65;
 		color: var(--muted);
 	}
 

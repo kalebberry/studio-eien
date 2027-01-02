@@ -3,6 +3,7 @@ import Layout from '../layouts/DefaultLayout.astro';
 import Navbar from '../components/astro/Navbar.astro';
 import Footer from '../components/astro/Footer.astro';
 import Button from '@/components/astro/button.astro';
+import SelectedWork from '@/components/astro/SelectedWork.astro';
 ---
 
 <Layout title='Studio Eien' description='Welcome to Studio Eien'>
@@ -20,72 +21,26 @@ import Button from '@/components/astro/button.astro';
 
 					<p class='hero__meta'>Independent Creative Studio</p>
 					<p class='hero__subtitle'>
-						We craft timeless digital experiences for businesses, content creators, and artists.
+						We design and build fast, thoughtful websites for businesses, creators, and artists —
+						made to stay clear and dependable long after launch.
 					</p>
 					<Button content='Explore Our Work' href='/work' />
 				</header>
+
+				<div class='hero__rail'>
+					<span class='hero__rail-item'>Est. 2026</span>
+					<span class='hero__rail-item hero__rail-item--center hero__rail-item--jp' lang='ja'>
+						デザイン・開発
+					</span>
+					<a href='#featured' class='hero__rail-item hero__rail-link'>
+						Scroll <span aria-hidden='true'>↓</span>
+					</a>
+				</div>
 			</div>
 		</section>
 
 		<!-- 01. SELECTED WORK -->
-		<section id='featured' class='selected-work' aria-labelledby='work-heading'>
-			<div class='vl-container' container-type='wide'>
-				<div class='section-marker'>
-					<span class='section-marker__label'>01 / Selected Work</span>
-				</div>
-
-				<header class='selected-work__header'>
-					<div class='title-stack'>
-						<span class='title-stack__jp' lang='ja'>さくひん</span>
-						<h2 id='work-heading' class='section-display'>Selected Work</h2>
-					</div>
-				</header>
-
-				<div class='vl-composition work-list'>
-					<!-- Project 01: Kangae -->
-					<article class='vl-grid project-row' vl-cols='12'>
-						<a
-							href='/work/kangae'
-							class='project-plate project-plate--one'
-							vl-col-span='8'
-							vl-ratio='golden'
-							aria-label='View Kangae case study'>
-						</a>
-
-						<div class='project-info' vl-col-span='4'>
-							<span class='editorial-meta'>Project 01</span>
-							<h3>Kangae</h3>
-							<p class='project-info__role'>Developer Tools &amp; Learning</p>
-							<p class='project-info__desc'>
-								A philosophy for thinking and learning alongside AI.
-							</p>
-							<Button content='View Case Study' href='/work/kangae' />
-						</div>
-					</article>
-
-					<!-- Project 02: Vaelis -->
-					<article class='vl-grid project-row project-row--reverse' vl-cols='12'>
-						<div class='project-info' vl-col-span='4'>
-							<span class='editorial-meta'>Project 02</span>
-							<h3>Vaelis</h3>
-							<p class='project-info__role'>Spatial Composition System</p>
-							<p class='project-info__desc'>
-								A system for creating intentional digital compositions.
-							</p>
-							<Button content='View Case Study' href='/work/vaelis' />
-						</div>
-
-						<a
-							href='/work/vaelis'
-							class='project-plate project-plate--two'
-							vl-col-span='8'
-							vl-ratio='golden'
-							aria-label='View Vaelis case study'>
-						</a>
-					</article>
-				</div>
-			</div>
-		</section>
+		<SelectedWork />
 
 		<!-- 02. THE PROCESS -->
 		<section id='process' class='process-section' aria-labelledby='process-title'>
@@ -107,8 +62,8 @@ import Button from '@/components/astro/button.astro';
 							vl-offset='custom'
 							style='--vl-offset: 8;'
 							vl-col-span='4'>
-							Every meaningful experience begins with understanding. Our process brings ideas to
-							life.
+							Every project starts with listening. We move step by step so you always know what's
+							taking shape and why.
 						</p>
 					</header>
 
@@ -129,28 +84,39 @@ import Button from '@/components/astro/button.astro';
 								<span class='editorial-index'>01</span>
 								<div>
 									<h3>Discovery</h3>
-									<p>Understanding your vision.</p>
+									<p>
+										We clarify your goals, audience, and content before sketching a single screen.
+									</p>
 								</div>
 							</li>
 							<li class='process-ledger__row'>
 								<span class='editorial-index'>02</span>
 								<div>
 									<h3>Design &amp; Dev</h3>
-									<p>Bringing ideas to life.</p>
+									<p>
+										Visual direction and clean code evolve together, so the site feels intentional
+										and works seamlessly on every screen.
+									</p>
 								</div>
 							</li>
 							<li class='process-ledger__row'>
 								<span class='editorial-index'>03</span>
 								<div>
 									<h3>Revision &amp; Refine</h3>
-									<p>Perfecting the details.</p>
+									<p>
+										We review spacing, typography, speed, and accessibility together and tighten
+										every detail that matters.
+									</p>
 								</div>
 							</li>
 							<li class='process-ledger__row'>
 								<span class='editorial-index'>04</span>
 								<div>
 									<h3>Launch</h3>
-									<p>Ready for the world.</p>
+									<p>
+										We test, deploy, and hand off a site that's easy to maintain and ready for real
+										visitors.
+									</p>
 								</div>
 							</li>
 						</ol>
@@ -177,7 +143,7 @@ import Button from '@/components/astro/button.astro';
 							vl-offset='custom'
 							style='--vl-offset: 8;'
 							vl-col-span='4'>
-							Digital experiences built to last and evolve with your business.
+							Practical design and modern frontend engineering, built without unnecessary bloat.
 						</p>
 					</header>
 
@@ -186,28 +152,40 @@ import Button from '@/components/astro/button.astro';
 							<span class='editorial-index'>01</span>
 							<div>
 								<h3>Design</h3>
-								<p>Clarity and usability.</p>
+								<p>
+									Clear hierarchy, calm typography, and responsive layouts shaped around what your
+									visitors actually need to do.
+								</p>
 							</div>
 						</li>
 						<li class='services-grid__item' vl-col-span='6'>
 							<span class='editorial-index'>02</span>
 							<div>
 								<h3>Frontend</h3>
-								<p>Scalable modern development.</p>
+								<p>
+									Modern, maintainable builds using standards-first HTML, CSS, Astro, and Vue that
+									load quickly and scale cleanly.
+								</p>
 							</div>
 						</li>
 						<li class='services-grid__item' vl-col-span='6'>
 							<span class='editorial-index'>03</span>
 							<div>
 								<h3>Optimization</h3>
-								<p>Seamless digital experiences.</p>
+								<p>
+									Accessibility, performance, and Core Web Vitals tuning so your site feels
+									effortless on phones and slow connections.
+								</p>
 							</div>
 						</li>
 						<li class='services-grid__item' vl-col-span='6'>
 							<span class='editorial-index'>04</span>
 							<div>
 								<h3>Integrations</h3>
-								<p>Reliably connected systems.</p>
+								<p>
+									Connecting your site reliably to the forms, CMS tools, analytics, or services your
+									workflow already depends on.
+								</p>
 							</div>
 						</li>
 					</ul>
@@ -235,7 +213,10 @@ import Button from '@/components/astro/button.astro';
 							vl-offset='custom'
 							style='--vl-offset: 8;'
 							vl-col-span='4'>
-							<p class='section-intro'>Let's create something meaningful, together.</p>
+							<p class='section-intro'>
+								Have a project, redesign, or idea taking shape? Share a few details and we'll follow
+								up to talk through scope, timing, and next steps.
+							</p>
 							<Button content="Let's Work Together" href='/contact' />
 						</div>
 					</div>

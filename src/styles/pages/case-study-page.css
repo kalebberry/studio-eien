@@ -123,7 +123,7 @@
 	.editorial-case-study .section-intro {
 		margin: 0;
 		max-inline-size: 52ch;
-		font-size: var(--fs-step-1);
+		font-size: var(--fs-step-0);
 		line-height: 1.66;
 		color: var(--muted);
 	}
@@ -216,7 +216,7 @@
 
 	.cs-intro__summary {
 		margin: 0;
-		font-size: var(--fs-step-1);
+		font-size: var(--fs-step-0);
 		line-height: 1.65;
 		color: var(--muted);
 		max-inline-size: 52ch;
@@ -866,7 +866,7 @@
 
 	.cs-related__desc {
 		margin: 0.35rem 0 0.75rem;
-		font-size: var(--fs-step-1);
+		font-size: var(--fs-step-0);
 		line-height: 1.62;
 		color: var(--muted);
 		max-inline-size: 38ch;

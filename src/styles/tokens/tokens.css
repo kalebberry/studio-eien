@@ -1,6 +1,6 @@
 :root {
-  --color-paper: oklch(0.97 0.01 75);
-  --color-charcoal: oklch(0.22 0.01 345);
+  --color-paper: oklch(0.95 0.014 82);
+  --color-charcoal: #2c363e;
   --color-accent: var(--color-charcoal);
   --font-color-default: var(--color-charcoal);
 

@@ -4,19 +4,24 @@
 		font-size: 100%; /* Usually defaults to 16px in most browsers */
 	}
 
-	/* --- Ultra-Wide Breakpoint (27" Monitors & Above) --- */
-	@media screen and (min-width: 1920px) {
+	/* --- Large Desktop (24"–27" Monitors) --- */
+	@media screen and (min-width: 1600px) {
 		html {
-			/* Instantly bumps up every rem/em value by 25% */
-			font-size: 115%; /* Scales your base up to 20px */
+			font-size: 108%;
 		}
 	}
 
-	/* --- Optional: 4K / Massive Desktop Breakpoint --- */
+	/* --- Ultra-Wide Breakpoint (27" Monitors & Above) --- */
+	@media screen and (min-width: 1920px) {
+		html {
+			font-size: 120%;
+		}
+	}
+
+	/* --- 4K / Massive Desktop Breakpoint --- */
 	@media screen and (min-width: 2560px) {
 		html {
-			/* Instantly bumps up every rem/em value by 50% */
-			font-size: 120%; /* Scales your base up to 24px */
+			font-size: 135%;
 		}
 	}
 
@@ -63,13 +68,23 @@
 	}
 
 	p,
-	li,
+	li {
+		font-family: 'Space Grotesk', sans-serif;
+		font-optical-sizing: auto;
+		font-weight: 400;
+		font-style: normal;
+		font-size: var(--fs-step-0);
+		line-height: 1.65;
+		word-break: auto-phrase;
+		text-wrap: pretty;
+	}
+
 	.btn {
 		font-family: 'Space Grotesk', sans-serif;
 		font-optical-sizing: auto;
 		font-weight: 400;
 		font-style: normal;
-		font-size: var(--fs-step-2);
+		font-size: var(--fs-step-00);
 		line-height: 1.5;
 		word-break: auto-phrase;
 		text-wrap: pretty;
@@ -81,7 +96,7 @@
 		}
 
 		p {
-			font-size: var(--fs-step-2);
+			font-size: var(--fs-step-0);
 		}
 	}
 

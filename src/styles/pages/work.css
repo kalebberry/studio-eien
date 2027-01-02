@@ -56,9 +56,9 @@
 
 	.editorial-work .section-intro {
 		margin: 0;
-		max-inline-size: 38ch;
-		font-size: var(--fs-step-1);
-		line-height: 1.62;
+		max-inline-size: 40ch;
+		font-size: var(--fs-step-0);
+		line-height: 1.65;
 		color: var(--muted);
 	}
 
@@ -76,15 +76,30 @@
 	}
 
 	.work-plate--hero {
-		background: linear-gradient(145deg, hsl(150, 8%, 72%) 0%, hsl(145, 6%, 54%) 100%);
+		background:
+			linear-gradient(145deg, rgba(20, 24, 20, 0.12) 0%, rgba(16, 18, 16, 0.28) 100%),
+			url('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Suginamiki2.jpg/1280px-Suginamiki2.jpg')
+				center / cover no-repeat,
+			hsl(150, 8%, 24%);
+		filter: saturate(0.86) contrast(1.02);
 	}
 
 	.work-plate--kangae {
-		background: linear-gradient(135deg, hsl(145, 10%, 24%) 0%, hsl(140, 8%, 14%) 60%, hsl(45, 14%, 30%) 100%);
+		background:
+			linear-gradient(135deg, rgba(20, 24, 20, 0.14) 0%, rgba(16, 18, 16, 0.28) 100%),
+			url('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Shiratani_Unsuikyo_Ravine-_Part_II_-_ShirataniUnsuikyo342.jpg/1280px-Shiratani_Unsuikyo_Ravine-_Part_II_-_ShirataniUnsuikyo342.jpg')
+				center / cover no-repeat,
+			hsl(145, 10%, 24%);
+		filter: saturate(0.86) contrast(1.02);
 	}
 
 	.work-plate--vaelis {
-		background: linear-gradient(135deg, hsl(32, 16%, 34%) 0%, hsl(24, 10%, 16%) 55%, hsl(210, 8%, 26%) 100%);
+		background:
+			linear-gradient(135deg, rgba(22, 20, 18, 0.14) 0%, rgba(16, 18, 20, 0.28) 100%),
+			url('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/160430_Togakushi-jinja_Chusha_Nagano_Japan02n.jpg/1280px-160430_Togakushi-jinja_Chusha_Nagano_Japan02n.jpg')
+				center / cover no-repeat,
+			hsl(32, 16%, 24%);
+		filter: saturate(0.86) contrast(1.02);
 	}
 
 	.work-figure__caption {
@@ -131,8 +146,8 @@
 	.work-hero__subtitle {
 		margin: 0;
 		max-inline-size: 44ch;
-		font-size: var(--fs-step-1);
-		line-height: 1.62;
+		font-size: var(--fs-step-0);
+		line-height: 1.65;
 		color: var(--muted);
 	}
 
@@ -199,9 +214,9 @@
 
 	.work-feature__desc {
 		margin: 0;
-		max-inline-size: 38ch;
-		font-size: var(--fs-step-1);
-		line-height: 1.62;
+		max-inline-size: 40ch;
+		font-size: var(--fs-step-0);
+		line-height: 1.65;
 		color: var(--muted);
 	}
 

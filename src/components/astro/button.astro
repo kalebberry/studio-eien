@@ -97,7 +97,14 @@ const arrowPath = direction === 'down' ? 'M12 15l3 -3M12 15l-3 -3' : 'M14 12l-3 
 	}
 
 	.btn-light {
-		border: 1px solid white;
-		color: white;
+		border: 1px solid #f2efe8;
+		color: #f2efe8;
+		background: transparent;
+		transition: all 0.3s ease;
+
+		&:hover {
+			background: #f2efe8;
+			color: #161b1f;
+		}
 	}
 </style>

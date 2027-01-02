@@ -1,12 +1,20 @@
 ---
+export interface Props {
+	animated?: boolean;
+}
 
+const { animated = true } = Astro.props;
 ---
 
-<svg id='main-logo' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 595.28 841.89'>
+<svg
+	id='main-logo'
+	data-animated={animated ? 'true' : 'false'}
+	xmlns='http://www.w3.org/2000/svg'
+	viewBox='0 0 595.28 841.89'>
 	<defs>
 		<style>
 			.cls-1 {
-				fill: #231f20;
+				fill: var(--text, #2c363e);
 			}
 		</style>
 	</defs><g id='FIRE'>
@@ -105,10 +113,11 @@
 
 	const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-	// Only run animations if the user has not requested reduced motion
-	if (!prefersReducedMotion.matches) {
+	const logo = document.getElementById('main-logo');
+
+	// Only run animations if enabled and the user has not requested reduced motion
+	if (logo?.dataset.animated === 'true' && !prefersReducedMotion.matches) {
 		const fireDetails = gsap.utils.toArray('#fire-details-group path');
-		const logo = document.getElementById('main-logo');
 
 		if (fireDetails.length > 0) {
 			const animation = gsap.to(fireDetails, {
@@ -125,15 +134,13 @@
 				repeat: -1, // Repeat indefinitely
 			});
 
-			if (logo) {
-				logo.addEventListener('mouseenter', () => {
-					gsap.to(animation, { timeScale: 5, duration: 0.5, ease: 'power1.in' });
-				});
+			logo.addEventListener('mouseenter', () => {
+				gsap.to(animation, { timeScale: 5, duration: 0.5, ease: 'power1.in' });
+			});
 
-				logo.addEventListener('mouseleave', () => {
-					gsap.to(animation, { timeScale: 1, duration: 1, ease: 'power1.out' });
-				});
-			}
+			logo.addEventListener('mouseleave', () => {
+				gsap.to(animation, { timeScale: 1, duration: 1, ease: 'power1.out' });
+			});
 		}
 	}
 </script>

@@ -93,11 +93,11 @@ const socials = [
 
 <style>
 	.footer {
-		background-color: #fffdf9;
+		background-color: var(--background);
 		color: var(--text);
 		padding-block: 4rem 2rem;
 		margin-top: auto;
-		border-top: 1px solid rgba(0, 0, 0, 0.05);
+		border-top: 1px solid color-mix(in srgb, var(--border) 10%, transparent);
 	}
 
 	.footer .container {
@@ -161,7 +161,7 @@ const socials = [
 	.footer__divider {
 		border: none;
 		height: 1px;
-		background-color: rgba(0, 0, 0, 0.1);
+		background-color: color-mix(in srgb, var(--border) 12%, transparent);
 		margin-bottom: 3rem;
 	}
 
@@ -204,7 +204,7 @@ const socials = [
 		font-weight: bold;
 		text-transform: uppercase;
 		font-size: 1rem;
-		color: black;
+		color: var(--text);
 		display: inline-block;
 		position: relative;
 		transition: color 0.3s ease;

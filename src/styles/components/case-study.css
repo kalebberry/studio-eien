@@ -457,7 +457,7 @@
 	}
 
 	.cs-highlights__summary {
-		font-size: var(--fs-step-1);
+		font-size: var(--fs-step-0);
 		color: var(--muted, #6f6f6f);
 		max-width: 55ch;
 		line-height: 1.6;
@@ -762,7 +762,7 @@
 	.cs-next__tagline {
 		font-family: var(--ff-pt-serif, serif);
 		font-style: normal;
-		font-size: var(--fs-step-1);
+		font-size: var(--fs-step-0);
 		color: var(--muted, #6f6f6f);
 		margin: 0;
 	}

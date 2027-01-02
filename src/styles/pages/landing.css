@@ -1,7 +1,7 @@
 @layer pages {
 	.editorial-home {
 		--rule: color-mix(in srgb, var(--border) 18%, transparent);
-		--section-space: clamp(5.5rem, 10vw, 9rem);
+		--section-space: clamp(3.25rem, 6vw, 5.25rem);
 		--header-space: clamp(3rem, 6vw, 5rem);
 	}
 
@@ -70,9 +70,9 @@
 
 	.section-intro {
 		margin: 0;
-		max-inline-size: 38ch;
-		font-size: var(--fs-step-1);
-		line-height: 1.62;
+		max-inline-size: 40ch;
+		font-size: var(--fs-step-0);
+		line-height: 1.65;
 		color: var(--muted);
 	}
 
@@ -101,131 +101,120 @@
 	}
 
 	/* 00. HERO */
-	.hero {
-		padding-block: var(--section-space);
+	.editorial-home .hero {
+		--hero-fg: var(--text);
+		padding-block: clamp(4.5rem, 9vw, 8rem) clamp(1.5rem, 3vw, 2.25rem);
+		background-color: var(--background);
+		color: var(--hero-fg);
 	}
 
-	.hero__header {
+	.editorial-home .hero__rail {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		margin-block-start: clamp(3.5rem, 7vw, 6.5rem);
+		padding-block-start: 1rem;
+		border-block-start: 1px solid color-mix(in srgb, var(--hero-fg) 18%, transparent);
+	}
+
+	.editorial-home .hero__rail-item {
+		font-size: var(--fs-step-000);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		font-variant-numeric: tabular-nums;
+		color: color-mix(in srgb, var(--hero-fg) 68%, transparent);
+	}
+
+	.editorial-home .hero__rail-item--jp {
+		font-family: 'WDXL Lubrifont JP N', sans-serif;
+		font-size: var(--fs-step-00);
+		letter-spacing: 0.12em;
+	}
+
+	.editorial-home .hero__rail-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4ch;
+		text-decoration: none;
+		transition: color 0.2s ease;
+	}
+
+	.editorial-home .hero__rail-link span {
+		display: inline-block;
+		transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.editorial-home .hero__rail-link:hover span,
+	.editorial-home .hero__rail-link:focus-visible span {
+		translate: 0 3px;
+	}
+
+	.editorial-home .hero__rail-link:hover,
+	.editorial-home .hero__rail-link:focus-visible {
+		color: var(--hero-fg);
+	}
+
+	.editorial-home .hero__rail-link:focus-visible {
+		outline: 2px solid var(--hero-fg);
+		outline-offset: 4px;
+	}
+
+	@container (max-width: 34rem) {
+		.editorial-home .hero__rail-item--center {
+			display: none;
+		}
+	}
+
+	.editorial-home .hero__header {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: clamp(1rem, 2vw, 1.5rem);
 	}
 
-	.hero__title {
+	.editorial-home .hero__title {
 		max-width: max-content;
 		display: flex;
 		flex-direction: column;
 		gap: 0.35rem;
 	}
 
-	.hero__jp {
+	.editorial-home .hero__jp {
 		display: flex;
 		justify-content: flex-end;
 		font-family: 'WDXL Lubrifont JP N', sans-serif;
 		font-size: var(--fs-step-0);
 		font-weight: 400;
-		color: var(--text);
+		color: var(--hero-fg);
 	}
 
-	.hero__title h1 {
+	.editorial-home .hero__title h1 {
 		margin: 0;
 		font-size: clamp(3.75rem, 11.5vw, 11.5rem);
 		line-height: 0.86;
 		letter-spacing: -0.045em;
 		text-transform: uppercase;
+		color: var(--hero-fg);
 	}
 
-	.hero__meta {
+	.editorial-home .hero__meta {
 		margin: 0;
 		font-size: var(--fs-step-000);
 		letter-spacing: 0.14em;
 		text-transform: uppercase;
-		color: var(--muted);
+		color: color-mix(in srgb, var(--hero-fg) 74%, transparent);
 	}
 
-	.hero__subtitle {
+	.editorial-home .hero__subtitle {
 		margin: 0;
 		max-inline-size: 46ch;
-		font-size: var(--fs-step-1);
-		line-height: 1.62;
-		color: var(--muted);
+		font-size: var(--fs-step-0);
+		line-height: 1.65;
+		color: color-mix(in srgb, var(--hero-fg) 84%, transparent);
 	}
 
-	/* 01. SELECTED WORK */
-	.selected-work {
-		padding-block: var(--section-space);
-	}
-
-	.selected-work__header {
-		margin-block-end: var(--header-space);
-	}
-
-	.work-list {
-		display: flex;
-		flex-direction: column;
-		gap: clamp(4.5rem, 8vw, 7rem);
-	}
-
-	.project-row {
-		--vl-gutter: clamp(1.75rem, 3.5vw, 3rem);
-		align-items: start;
-		row-gap: 1.75rem;
-	}
-
-	.project-row--reverse .project-info {
-		align-items: flex-end;
-		text-align: end;
-	}
-
-	.project-plate {
-		position: relative;
-		display: block;
-		overflow: hidden;
-		border-radius: 0.75rem;
-		text-decoration: none;
-	}
-
-	.project-plate:hover {
-		filter: brightness(1.06);
-	}
-
-	.project-plate--one {
-		background: linear-gradient(135deg, hsl(145, 10%, 24%) 0%, hsl(140, 8%, 14%) 60%, hsl(45, 14%, 30%) 100%);
-	}
-
-	.project-plate--two {
-		background: linear-gradient(135deg, hsl(32, 16%, 34%) 0%, hsl(24, 10%, 16%) 55%, hsl(210, 8%, 26%) 100%);
-	}
-
-	.project-info {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.55rem;
-		padding-block-start: 0.5rem;
-	}
-
-	.project-info h3 {
-		margin: 0;
-		font-size: var(--fs-step-6);
-		line-height: 1.02;
-		letter-spacing: -0.025em;
-	}
-
-	.project-info__role {
-		margin: 0;
-		font-size: var(--fs-step-00);
-		color: var(--muted);
-	}
-
-	.project-info__desc {
-		margin: 0.5rem 0 0.75rem;
-		max-inline-size: 32ch;
-		font-size: var(--fs-step-1);
-		line-height: 1.62;
-		color: var(--muted);
-	}
+	/* 01. SELECTED WORK — styles live in SelectedWork.astro */
 
 	/* 02. THE PROCESS */
 	.process-section {
@@ -253,7 +242,12 @@
 	.process-diagram__canvas {
 		aspect-ratio: 1 / 1;
 		border-radius: 0.75rem;
-		background: linear-gradient(145deg, hsl(45, 16%, 91%) 0%, hsl(40, 10%, 82%) 100%);
+		background:
+			linear-gradient(145deg, rgba(24, 28, 24, 0.12) 0%, rgba(20, 22, 18, 0.24) 100%),
+			url('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kamishikimi_Kumanoimasu_Shrine_001.jpg/1280px-Kamishikimi_Kumanoimasu_Shrine_001.jpg')
+				center / cover no-repeat,
+			hsl(145, 10%, 24%);
+		filter: saturate(0.86) contrast(1.02);
 	}
 
 	.process-diagram__caption {
@@ -287,8 +281,8 @@
 
 	.process-ledger__row p {
 		margin: 0;
-		font-size: var(--fs-step-1);
-		line-height: 1.6;
+		font-size: var(--fs-step-0);
+		line-height: 1.65;
 		color: var(--muted);
 	}
 
@@ -330,8 +324,8 @@
 
 	.services-grid__item p {
 		margin: 0;
-		font-size: var(--fs-step-1);
-		line-height: 1.6;
+		font-size: var(--fs-step-0);
+		line-height: 1.65;
 		color: var(--muted);
 	}
 
@@ -352,15 +346,5 @@
 		gap: 1.25rem;
 	}
 
-	/* Narrow container adjustments */
-	@container (max-width: 48rem) {
-		.project-row--reverse .project-plate {
-			order: -1;
-		}
 
-		.project-row--reverse .project-info {
-			align-items: flex-start;
-			text-align: start;
-		}
-	}
 }
